@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { MapPin, Calendar, Clock, ArrowRight } from 'lucide-react';
 import { EventModal } from '../common/EventModal';
 import { FALLBACK_EVENTS } from '../../utils/constants';
-import { generateEventSlug } from '../../utils/helpers';
+import { eventDay, generateEventSlug } from '../../utils/helpers';
 import { trackTicketClick } from '../../utils/tracking';
 import { SoldOutCta } from '../common/SoldOutCta';
 
@@ -67,7 +67,7 @@ export const EventsPage = ({ events: propEvents }) => {
                   </div>
                   <h3 className="font-display text-xl mb-2 text-white">{event.title}</h3>
                   <div className="flex flex-wrap gap-3 text-sm text-gray-400 mb-4">
-                    <span className="flex items-center gap-1"><Calendar size={14} /> {new Date(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+                    <span className="flex items-center gap-1"><Calendar size={14} /> {eventDay(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
                     <span className="flex items-center gap-1"><Clock size={14} /> {event.time}</span>
                   </div>
                   <p className="text-sm text-gray-400 mb-4">{event.description.substring(0, 120)}...</p>

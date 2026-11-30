@@ -1,3 +1,4 @@
+import { eventDay } from '../../utils/helpers';
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Ticket, MapPin, Calendar, Clock, Shirt } from 'lucide-react';
@@ -10,7 +11,7 @@ export const FeaturedEventSection = ({ event }) => {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
   if (!event) return null;
 
-  const dateLabel = new Date(event.date).toLocaleDateString('en-GB', {
+  const dateLabel = eventDay(event.date).toLocaleDateString('en-GB', {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
   });
 

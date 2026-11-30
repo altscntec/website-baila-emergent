@@ -1,3 +1,4 @@
+import { eventDay } from '../../utils/helpers';
 import { useEffect, useState } from 'react';
 
 export const CountdownTimer = ({ targetDate, targetTime }) => {
@@ -15,7 +16,7 @@ export const CountdownTimer = ({ targetDate, targetTime }) => {
       }
       
       // Create full datetime
-      const eventDateTime = new Date(targetDate);
+      const eventDateTime = eventDay(targetDate);
       eventDateTime.setHours(eventHour, 0, 0, 0);
       
       const difference = eventDateTime - new Date();

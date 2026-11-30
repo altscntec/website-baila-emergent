@@ -1,10 +1,11 @@
+import { eventDay } from '../../utils/helpers';
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { trackTicketClick } from '../../utils/tracking';
 import { SoldOutCta } from '../common/SoldOutCta';
 
 const formatDate = (date) =>
-  new Date(date).toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short' });
+  eventDay(date).toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short' });
 
 export const AgendaSection = ({ events }) => {
   const ref = useRef(null);

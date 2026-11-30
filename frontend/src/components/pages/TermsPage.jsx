@@ -57,7 +57,9 @@ export const TermsPage = () => {
             <p className="text-gray-400 leading-relaxed">
               We use cookies to run this site, understand how it's used, and — where you've given marketing
               consent — for advertising. You can review or change your choice any time via Cookie Settings in
-              the footer. See our House Rules and Door Policy above for the terms that apply at our events.
+              the footer. See our House Rules and Door Policy above for the terms that apply at our events. Our{' '}
+              <a href="/privacy" className="underline hover:text-[#FF0080]">privacy notice</a> explains what happens to your
+              data, including when you buy a ticket.
             </p>
           </section>
         </div>

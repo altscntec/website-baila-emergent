@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, MapPin, Calendar, Clock, Flame, Users, Ticket, ArrowRight, Sparkles } from 'lucide-react';
-import { generateEventSlug } from '../../utils/helpers';
+import { generateEventSlug, eventDay } from '../../utils/helpers';
 import { trackTicketClick } from '../../utils/tracking';
 import { SoldOutCta } from './SoldOutCta';
 
@@ -26,7 +26,7 @@ export const EventModal = ({ event, isOpen, onClose }) => {
     if (e.target === e.currentTarget) onClose();
   };
 
-  const eventDate = new Date(event.date);
+  const eventDate = eventDay(event.date);
   const formattedDate = eventDate.toLocaleDateString('en-US', { 
     weekday: 'long', 
     month: 'long', 

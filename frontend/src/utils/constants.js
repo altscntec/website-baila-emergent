@@ -75,6 +75,7 @@ export const GALLERY_IMAGES = [
 //   2026-11-24 — Den Haag Westwood (21 Nov) removed (past)
 //   2026-11-26 — Rotterdam NYE 2027 (31 Dec, Club Reverse) added, after the Amsterdam NYE on the same date
 //   2026-11-30 — Amsterdam Supperclub (28 Nov) removed (past)
+//   2026-11-30 — Event dates parsed as local calendar days (Google showed NYE as Wed 30 Dec); schema startDate in Amsterdam time; absolute schema images
 //   Keep EVENTS in date order (pages also sort by date when rendering).
 //
 // The /events/PadelXReggaeton standalone route still exists in App.js for
@@ -180,7 +181,7 @@ export const FAQS = [
   },
   {
     q: "Are there reggaeton parties in Amsterdam?",
-    a: "Yes — Baila Dembow is Amsterdam's reggaeton party brand, playing Bad Bunny, Karol G, Rauw Alejandro, Daddy Yankee and the full Latin playlist. The next Amsterdam editions are at Supperclub on 28 November and Indoor Fest NYE at IJLAND on 31 December 2026.",
+    a: "Yes — Baila Dembow is Amsterdam's reggaeton party brand, playing Bad Bunny, Karol G, Rauw Alejandro, Daddy Yankee and the full Latin playlist. The next Amsterdam edition is Indoor Fest NYE at IJLAND on 31 December 2026, a New Year's Eve party with three areas and a midnight countdown into 2027.",
   },
   {
     q: "How much do Baila Dembow tickets cost?",

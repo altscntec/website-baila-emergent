@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { MapPin, Calendar, Clock, Ticket, Flame, Users, Sparkles } from 'lucide-react';
-import { getEventBySlug, generateEventSlug } from '../../utils/helpers';
+import { getEventBySlug, generateEventSlug, eventDay, eventPeriod } from '../../utils/helpers';
 import { trackTicketClick } from '../../utils/tracking';
 import { SoldOutCta } from '../common/SoldOutCta';
 import VenueMapSection from '../sections/VenueMapSection';
@@ -17,18 +17,18 @@ export const SingleEventPage = ({ eventSlug, events }) => {
       const existingBreadcrumbScript = document.querySelector('#breadcrumb-jsonld');
       if (existingBreadcrumbScript) existingBreadcrumbScript.remove();
       
-      const eventDate = new Date(event.date);
-      const endDate = new Date(eventDate);
-      endDate.setHours(endDate.getHours() + 6);
+      const { startDate, endDate } = eventPeriod(event);
       
       const musicEventSchema = {
         "@context": "https://schema.org",
         "@type": "MusicEvent",
         "name": `${event.title} - Latin Event in ${event.city}`,
         "description": `${event.description} Experience the best Reggaeton, Dembow, and Latin Party vibes in the Netherlands.`,
-        "image": [event.image_url],
-        "startDate": eventDate.toISOString(),
-        "endDate": endDate.toISOString(),
+        // Absolute URLs only (Google ignores relative ones and falls back to the logo), in the three
+        // aspect ratios Google asks for; the extra files come from scripts/make-schema-images.py.
+        "image": [event.image_url, ...['1x1', '4x3', '16x9'].map((r) => `/images/events/schema/${event.id}-${r}.jpg`)].map((u) => `https://bailadembow.com${u}`),
+        "startDate": startDate,
+        "endDate": endDate,
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -45,6 +45,10 @@ export const SingleEventPage = ({ eventSlug, events }) => {
           "url": event.ticket_url,
           ...(event.price_from ? { "price": event.price_from.replace("€", ""), "priceCurrency": "EUR" } : {}),
           "availability": event.sold_out ? "https://schema.org/SoldOut" : "https://schema.org/InStock"
+        },
+        "performer": {
+          "@type": "MusicGroup",
+          "name": "Baila Dembow DJs"
         },
         "organizer": {
           "@type": "Organization",
@@ -113,7 +117,7 @@ export const SingleEventPage = ({ eventSlug, events }) => {
     );
   }
   
-  const eventDate = new Date(event.date);
+  const eventDate = eventDay(event.date);
   const formattedDate = eventDate.toLocaleDateString('en-US', { 
     weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' 
   });
@@ -213,7 +217,7 @@ export const SingleEventPage = ({ eventSlug, events }) => {
               <hr className="my-6 border-gray-100" />
               
               <div className="space-y-3 text-sm">
-                <div className="flex items-center gap-3 text-gray-600"><Calendar className="w-4 h-4 text-[#FF0080]" />{new Date(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</div>
+                <div className="flex items-center gap-3 text-gray-600"><Calendar className="w-4 h-4 text-[#FF0080]" />{eventDay(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</div>
                 <div className="flex items-center gap-3 text-gray-600"><Clock className="w-4 h-4 text-[#FF0080]" />{event.time}</div>
                 <div className="flex items-center gap-3 text-gray-600"><MapPin className="w-4 h-4 text-[#FF0080]" />{event.venue}</div>
               </div>

@@ -1,3 +1,4 @@
+import { eventDay } from '../../utils/helpers';
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { MapPin, Calendar, Clock, Ticket, Flame } from 'lucide-react';
@@ -52,7 +53,7 @@ export const NextEventSection = ({ events }) => {
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-4 text-sm text-gray-600">
-                  <span className="flex items-center gap-2"><Calendar size={16} /> {new Date(nextEvent.date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</span>
+                  <span className="flex items-center gap-2"><Calendar size={16} /> {eventDay(nextEvent.date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</span>
                   <span className="flex items-center gap-2"><Clock size={16} /> {nextEvent.time}</span>
                 </div>
                 <p className="mt-4 text-gray-600 max-w-xl">{nextEvent.description.substring(0, 150)}...</p>

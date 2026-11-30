@@ -2,9 +2,42 @@
 // Events can opt out of the auto-generated slug by setting `customSlug` —
 // useful for standalone branded landing pages (e.g. PadelXReggaeton, the
 // Kingsday weekender) that have their own dedicated route in App.js.
+// Event dates are stored as plain "YYYY-MM-DD". `new Date("YYYY-MM-DD")` is UTC midnight, which is
+// still the previous evening for anyone west of Amsterdam (Googlebot renders in US Pacific time, so
+// Google showed "Wednesday, December 30" for New Year's Eve). Parse the day as a local calendar day
+// at noon instead, so the weekday and day number are the same in every timezone.
+export const eventDay = (iso) => {
+  const [y, m, d] = String(iso).split('-').map(Number);
+  return new Date(y, m - 1, d, 12, 0, 0, 0);
+};
+
+const AMS = 'Europe/Amsterdam';
+const amsOffset = (date) => {
+  try {
+    const part = new Intl.DateTimeFormat('en-US', { timeZone: AMS, timeZoneName: 'longOffset' }).formatToParts(date).find((p) => p.type === 'timeZoneName');
+    const m = /GMT([+-]\d{2}:\d{2})/.exec(part?.value || '');
+    if (m) return m[1];
+  } catch (e) { /* old engines */ }
+  return '+01:00';
+};
+
+// Start and end of an event as ISO strings in Amsterdam time ("2026-12-31T23:00:00+01:00"), for the
+// structured data. `time` looks like "23:00 – 05:00"; an end earlier than the start is the next day.
+export const eventPeriod = (event) => {
+  const times = String(event.time || '').match(/\d{1,2}:\d{2}/g) || [];
+  const start = times[0] || '23:00';
+  const end = times[1] || '05:00';
+  const pad = (n) => String(n).padStart(2, '0');
+  const day = eventDay(event.date);
+  const stamp = (d, hm) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${hm.padStart(5, '0')}:00${amsOffset(d)}`;
+  const endDay = new Date(day);
+  if (end <= start) endDay.setDate(endDay.getDate() + 1);
+  return { startDate: stamp(day, start), endDate: stamp(endDay, end) };
+};
+
 export const generateEventSlug = (event) => {
   if (event.customSlug) return event.customSlug;
-  const date = new Date(event.date);
+  const date = eventDay(event.date);
   const day = date.getDate();
   const month = date.toLocaleString('en-US', { month: 'long' }).toLowerCase();
   const year = date.getFullYear();

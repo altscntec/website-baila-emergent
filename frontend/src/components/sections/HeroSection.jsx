@@ -1,3 +1,4 @@
+import { eventDay } from '../../utils/helpers';
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Ticket } from 'lucide-react';
@@ -15,7 +16,7 @@ const getNextEvent = () => {
 export const HeroSection = () => {
   const next = getNextEvent();
   const nextDate = next
-    ? new Date(next.date).toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'long' })
+    ? eventDay(next.date).toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'long' })
     : null;
 
   return (

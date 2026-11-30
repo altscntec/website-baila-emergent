@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { MapPin, Calendar, Ticket } from 'lucide-react';
-import { generateEventSlug } from '../../utils/helpers';
+import { eventDay, generateEventSlug } from '../../utils/helpers';
 
 export const LatinEventAmsterdamPage = ({ events }) => {
   useEffect(() => {
@@ -53,7 +53,7 @@ export const LatinEventAmsterdamPage = ({ events }) => {
                     <div className="p-5">
                       <h4 className="font-display text-lg mb-2">{event.title}</h4>
                       <div className="flex items-center gap-4 text-sm text-gray-500">
-                        <span className="flex items-center gap-1"><Calendar size={14} /> {new Date(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
+                        <span className="flex items-center gap-1"><Calendar size={14} /> {eventDay(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
                         <span className="flex items-center gap-1"><MapPin size={14} /> {event.venue}</span>
                       </div>
                     </div>
@@ -136,7 +136,7 @@ export const LatinEventRotterdamPage = ({ events }) => {
                     <div className="p-5">
                       <h4 className="font-display text-lg mb-2">{event.title}</h4>
                       <div className="flex items-center gap-4 text-sm text-gray-500">
-                        <span className="flex items-center gap-1"><Calendar size={14} /> {new Date(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
+                        <span className="flex items-center gap-1"><Calendar size={14} /> {eventDay(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
                         <span className="flex items-center gap-1"><MapPin size={14} /> {event.venue}</span>
                       </div>
                     </div>

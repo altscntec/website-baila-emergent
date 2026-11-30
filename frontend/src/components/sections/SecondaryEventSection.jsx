@@ -1,3 +1,4 @@
+import { eventDay } from '../../utils/helpers';
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Ticket, Calendar, Clock, MapPin } from 'lucide-react';
@@ -11,7 +12,7 @@ export const SecondaryEventSection = ({ event }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
   if (!event) return null;
-  const dateLabel = new Date(event.date).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  const dateLabel = eventDay(event.date).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
   return (
     <section id="secondary-event" ref={ref} className="bg-black text-white py-12 md:py-16" data-testid="secondary-event-section">
       <div className="container-custom">
