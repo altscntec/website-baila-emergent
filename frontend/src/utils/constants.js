@@ -74,28 +74,12 @@ export const GALLERY_IMAGES = [
 //   2026-11-19 — Rotterdam Face 2 Face (5 Dec) published at 19:30 (scheduled publish, GitHub Actions)
 //   2026-11-24 — Den Haag Westwood (21 Nov) removed (past)
 //   2026-11-26 — Rotterdam NYE 2027 (31 Dec, Club Reverse) added, after the Amsterdam NYE on the same date
+//   2026-11-30 — Amsterdam Supperclub (28 Nov) removed (past)
 //   Keep EVENTS in date order (pages also sort by date when rendering).
 //
 // The /events/PadelXReggaeton standalone route still exists in App.js for
 // any inbound bookmarks but is no longer linked from the grid.
 export const ALL_EVENTS = [
-  {
-    id: "amsterdam-supperclub-nov28-2026",
-    customSlug: "amsterdam-supperclub-28-november-2026",
-    city: "Amsterdam",
-    venue: "Supperclub, Singel 460, Amsterdam",
-    date: "2026-11-28",
-    time: "23:30 – 05:00",
-    title: "BAILA DEMBOW // AMSTERDAM",
-    tagline: "Volvemos a Supperclub. Round two.",
-    og_image: "/images/og/og-supperclub-nov28.jpg",
-    description: "¡AMSTERDAM, VOLVEMOS A SUPPERCLUB! In August we brought Baila Dembow to Supperclub for the first time and the room was packed wall to wall. Every inch of that floor was moving, and nobody wanted the lights to come on. On Saturday, November 28th we go back for round two with reggaeton, dembow, Latin hits and nonstop perreo until 05:00. 🎶 Bad Bunny, Karol G, El Alfa, Rauw Alejandro and more 🪩 Supperclub, round two. If you missed August, you heard all about it afterwards, and you don’t want that feeling again. Early bird tickets are live now and they’re the cheapest way in. Once they’re gone the price only goes up, so lock yours in before your group chat starts asking. 📍 Location: Supperclub, Singel 460, Amsterdam · 🗓️ Date: Saturday, November 28, 2026 · ⏰ Time: 23:30 till 05:00 · 🔞 18+ event, ID required.",
-    ticket_url: "https://weeztix.shop/rw9qseqg",
-    status: "upcoming",
-    price_from: "",
-    price_door: "",
-    image_url: "/images/events/amsterdam-supperclub-nov28-2026.png"
-  },
   {
     id: "rotterdam-reverse-face2face-dec5-2026",
     customSlug: "rotterdam-face-2-face-5-december-2026",
@@ -188,7 +172,7 @@ export const FAQS = [
   },
   {
     q: "Where can I find Latin party events in the Netherlands?",
-    a: "Baila Dembow hosts Latin parties across the Netherlands — Amsterdam, Rotterdam, Den Haag, Groningen, Leiden, Eindhoven and beyond. The upcoming agenda includes Amsterdam at Supperclub (28 November), Face 2 Face Rotterdam (5 December, Club Reverse), Groningen (12 December, Huize Maas), Indoor Fest NYE (31 December, IJLAND Amsterdam) and NYE 2027 Rotterdam (31 December, Club Reverse).",
+    a: "Baila Dembow hosts Latin parties across the Netherlands — Amsterdam, Rotterdam, Den Haag, Groningen, Leiden, Eindhoven and beyond. The upcoming agenda includes Face 2 Face Rotterdam (5 December, Club Reverse), Groningen (12 December, Huize Maas), Indoor Fest NYE (31 December, IJLAND Amsterdam) and NYE 2027 Rotterdam (31 December, Club Reverse).",
   },
   {
     q: "What is dembow music?",
