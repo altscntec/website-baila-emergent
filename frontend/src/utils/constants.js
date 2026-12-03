@@ -5,7 +5,7 @@ export const BUNNY_GLASSES = "/images/branding/bunny-glasses.png";
 
 // Pixel IDs
 export const META_PIXEL_ID = '179511642577064';
-export const TIKTOK_PIXEL_ID = 'C189G8RC77UBJAEBRS80';
+export const TIKTOK_PIXEL_ID = 'CI8A7S3C77U2H86MBV5G';
 // ChatGPT Ads Measurement Pixel (OpenAI Ads Manager > Conversions > Data Source).
 // Loads only with marketing consent, like Meta/TikTok. Added 2026-11-11.
 export const OPENAI_PIXEL_ID = 'QJtE3f5SJBd2M7o2zU6aBf';
