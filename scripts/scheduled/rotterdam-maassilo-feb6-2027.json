@@ -1,0 +1,12 @@
+{
+  "faq": {
+    "old": "The upcoming agenda includes Groningen (12 December, Huize Maas), Indoor Fest NYE (31 December, IJLAND Amsterdam) and NYE 2027 Rotterdam (31 December, Club Reverse).",
+    "new": "The upcoming agenda includes Indoor Fest NYE (31 December, IJLAND Amsterdam), NYE 2027 Rotterdam (31 December, Club Reverse) and Rotterdam at Maassilo, Platform 3 (6 February 2027)."
+  },
+  "sitemap": {
+    "marker": "rotterdam-6-february-2027",
+    "block": "  <!-- Event: Baila Dembow Rotterdam - Maassilo Platform 3 - Feb 6, 2027 -->\n  <url>\n    <loc>https://bailadembow.com/events/rotterdam-6-february-2027</loc>\n    <lastmod>2026-12-13</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n    <image:image>\n      <image:loc>https://bailadembow.com/images/events/rotterdam-maassilo-feb6-2027.png</image:loc>\n      <image:title>Latin Event Rotterdam - Baila Dembow at Maassilo Platform 3 - February 6 2027</image:title>\n    </image:image>\n  </url>\n\n",
+    "anchor": "  <!-- About Us Page -->"
+  },
+  "history": "//   2026-12-13 — Rotterdam Maassilo (6 Feb 2027) published at 15:15 (scheduled publish, GitHub Actions)"
+}

@@ -185,3 +185,12 @@ if __name__ == "__main__":
         pill="TICKETS ON SALE NOW",
         accent=(235, 235, 240),
     )
+    make_event_card(
+        ROOT / "images/events/rotterdam-maassilo-feb6-2027.png",
+        "og-maassilo-feb6.jpg",
+        kicker="SAT 6 FEBRUARY 2027  ·  BAILA DEMBOW",
+        title_lines=["MAASSILO", "ROTTERDAM"],
+        sub="PLATFORM 3  ·  23:00 - 05:00  ·  18+",
+        pill="TICKETS ON SALE NOW",
+        accent=(220, 30, 45),
+    )
