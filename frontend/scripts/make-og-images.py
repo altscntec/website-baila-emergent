@@ -181,7 +181,7 @@ if __name__ == "__main__":
         "og-nye-rotterdam.jpg",
         kicker="THU 31 DECEMBER 2026  ·  BAILA DEMBOW",
         title_lines=["NYE 2027", "ROTTERDAM"],
-        sub="CLUB REVERSE  ·  23:59 - 05:00  ·  18+",
-        pill="EARLY BIRDS ON SALE",
+        sub="CLUB REVERSE  ·  01:00 - 05:00  ·  18+",
+        pill="TICKETS ON SALE NOW",
         accent=(235, 235, 240),
     )
