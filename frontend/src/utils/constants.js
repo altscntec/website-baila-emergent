@@ -82,28 +82,12 @@ export const GALLERY_IMAGES = [
 //   2026-12-14 — Rotterdam Maassilo (6 Feb 2027) finalised (sitemap + FAQ); visible since 13 Dec 15:15 by publish_at.
 //                The 15:15 finalising task was cut off after 6 s, so this was done by hand the day after.
 //   2026-12-14 — Rotterdam Maassilo (6 Feb 2027): new poster, text and venue updated (Platform 3 dropped)
+//   2026-12-14 — Groningen Huize Maas (12 Dec) removed (past)
 //   Keep EVENTS in date order (pages also sort by date when rendering).
 //
 // The /events/PadelXReggaeton standalone route still exists in App.js for
 // any inbound bookmarks but is no longer linked from the grid.
 export const ALL_EVENTS = [
-  {
-    id: "groningen-huizemaas-dec12-2026",
-    customSlug: "groningen-12-december-2026",
-    city: "Groningen",
-    venue: "Huize Maas, Groningen",
-    date: "2026-12-12",
-    time: "23:00 – 04:00",
-    title: "BAILA DEMBOW // GRONINGEN",
-    tagline: "Cerramos el año juntos.",
-    og_image: "/images/og/og-groningen-dec12.jpg",
-    description: "¡GRONINGEN, CERRAMOS EL AÑO JUNTOS! Groningen has had our back all year at Huize Maas, and every night we’ve played there has given us another reason to come back. On Saturday, December 12 we return for the final Baila Dembow in Groningen this year, and we want to close 2026 the way it deserves. Five hours of reggaeton, dembow and Latin Caribbean hits, with Bad Bunny, Karol G, El Alfa and Rauw Alejandro on heavy rotation and the perreo going from the first track until the lights come on. Early bird tickets are live right now and they’re the cheapest way in. Every round that sells out pushes the price up, and December weekends fill quickly once everyone’s end-of-year plans start stacking up. Get yours early, keep a few extra euros for the bar, and get your whole crew sorted before the price moves. 📍 Location: Huize Maas, Groningen · 🗓️ Date: Saturday, December 12, 2026 · ⏰ Time: 23:00 till 04:00 · 🔞 18+ event, ID required.",
-    ticket_url: "https://weeztix.shop/n9q3madk",
-    status: "upcoming",
-    price_from: "",
-    price_door: "",
-    image_url: "/images/events/groningen-huizemaas-dec12-2026.png"
-  },
   {
     id: "ijland-nye-dec31-2026",
     customSlug: "nye-amsterdam-31-december-2026",
