@@ -79,6 +79,9 @@ export const GALLERY_IMAGES = [
 //   2026-12-09 — Rotterdam Face 2 Face (5 Dec) removed (past)
 //   2026-12-12 — Rotterdam Maassilo, Platform 3 (6 Feb 2027) added with publish_at = 13 Dec 15:15;
 //                scripts/publish-event.js publishes it via GitHub Actions
+//   2026-12-14 — Rotterdam Maassilo (6 Feb 2027) finalised (sitemap + FAQ); visible since 13 Dec 15:15 by publish_at.
+//                The 15:15 finalising task was cut off after 6 s, so this was done by hand the day after.
+//   2026-12-14 — Rotterdam Maassilo (6 Feb 2027): new poster, text and venue updated (Platform 3 dropped)
 //   Keep EVENTS in date order (pages also sort by date when rendering).
 //
 // The /events/PadelXReggaeton standalone route still exists in App.js for
@@ -142,14 +145,13 @@ export const ALL_EVENTS = [
     id: "rotterdam-maassilo-feb6-2027",
     customSlug: "rotterdam-6-february-2027",
     city: "Rotterdam",
-    venue: "Maassilo, Platform 3, Rotterdam",
+    venue: "Maassilo, Maashaven Zuidzijde 1-2, Rotterdam",
     date: "2027-02-06",
-    publish_at: "2026-12-13T15:15:00+01:00",   // hidden everywhere until then; scripts/publish-event.js finalises it
     time: "23:00 – 05:00",
     title: "MAASSILO // ROTTERDAM",
     tagline: "Año nuevo, casa nueva.",
     og_image: "/images/og/og-maassilo-feb6.jpg",
-    description: "¡ROTTERDAM, AÑO NUEVO, CASA NUEVA! We’re opening 2027 with the biggest move Baila Dembow has made in Rotterdam. On Saturday, February 6th, we bring the party to Maassilo for the very first time and Platform 3 becomes our new home in the city. You filled every room we gave you, so this time we went bigger, with more space on the floor and more room for your whole crew. You know how the night goes. Reggaeton, dembow and the Latin hits you sing word for word, from Bad Bunny, Karol G and El Alfa to Rauw Alejandro and Daddy Yankee, with nonstop perreo from 23:00 until the lights come on. 🎶 Nonstop reggaeton, dembow and Latin Caribbean hits 🪩 First Baila Dembow night at Maassilo, Platform 3. There’s only one first night in a new house, and nobody wants to hear about it the day after. Ticket prices go up in phases, so the earlier you get yours, the less you pay. Grab them now while the cheapest tickets are still there. New year, new home, and we can’t wait to see you there. Nos vemos en la pista 🐇 📍 Location: Maassilo, Platform 3, Maashaven Zuidzijde 1-2, Rotterdam · 🗓️ Date: Saturday, February 6, 2027 · ⏰ Time: 23:00 till 05:00 · 🔞 18+ event, ID required · 🔐 Lockers available for €10.",
+    description: "¡ROTTERDAM, AÑO NUEVO, CASA NUEVA! We’re opening 2027 with the biggest move Baila Dembow has made in Rotterdam. On Saturday, February 6th, we bring the party to Maassilo for the very first time and Platform 3 becomes our new home in the city. You filled every room we gave you, so this time we went bigger, with more space on the floor and more room for your whole crew. You know how the night goes. Reggaeton, dembow and the Latin hits you sing word for word, from Bad Bunny, Karol G and El Alfa to Rauw Alejandro and Daddy Yankee, with nonstop perreo from 23:00 until the lights come on. 🎶 Nonstop reggaeton, dembow and Latin Caribbean hits 🪩 First Baila Dembow night at Maassilo. There’s only one first night in a new house, and nobody wants to hear about it the day after. Ticket prices go up in phases, so the earlier you get yours, the less you pay. Grab them now while the cheapest tickets are still there. 📍 Location: Maassilo, Maashaven Zuidzijde 1-2, Rotterdam · 🗓️ Date: Saturday, February 6, 2027 · ⏰ Time: 23:00 till 05:00 · 🔞 18+ event, ID required · 🔐 Lockers available for €10.",
     ticket_url: "https://weeztix.shop/4s84rxxa",
     status: "upcoming",
     price_from: "",
@@ -177,7 +179,7 @@ export const FAQS = [
   },
   {
     q: "Where can I find Latin party events in the Netherlands?",
-    a: "Baila Dembow hosts Latin parties across the Netherlands — Amsterdam, Rotterdam, Den Haag, Groningen, Leiden, Eindhoven and beyond. The upcoming agenda includes Groningen (12 December, Huize Maas), Indoor Fest NYE (31 December, IJLAND Amsterdam) and NYE 2027 Rotterdam (31 December, Club Reverse).",
+    a: "Baila Dembow hosts Latin parties across the Netherlands — Amsterdam, Rotterdam, Den Haag, Groningen, Leiden, Eindhoven and beyond. The upcoming agenda includes Indoor Fest NYE (31 December, IJLAND Amsterdam), NYE 2027 Rotterdam (31 December, Club Reverse) and Rotterdam at Maassilo (6 February 2027).",
   },
   {
     q: "What is dembow music?",

@@ -190,7 +190,7 @@ if __name__ == "__main__":
         "og-maassilo-feb6.jpg",
         kicker="SAT 6 FEBRUARY 2027  ·  BAILA DEMBOW",
         title_lines=["MAASSILO", "ROTTERDAM"],
-        sub="PLATFORM 3  ·  23:00 - 05:00  ·  18+",
+        sub="MAASHAVEN ZUIDZIJDE  ·  23:00 - 05:00  ·  18+",
         pill="TICKETS ON SALE NOW",
         accent=(220, 30, 45),
     )

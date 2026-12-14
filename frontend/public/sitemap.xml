@@ -94,6 +94,18 @@
     </image:image>
   </url>
 
+  <!-- Event: Baila Dembow Rotterdam - Maassilo - Feb 6, 2027 -->
+  <url>
+    <loc>https://bailadembow.com/events/rotterdam-6-february-2027</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://bailadembow.com/images/events/rotterdam-maassilo-feb6-2027.png</image:loc>
+      <image:title>Latin Event Rotterdam - Baila Dembow at Maassilo - February 6 2027</image:title>
+    </image:image>
+  </url>
+
   <!-- About Us Page -->
   <url>
     <loc>https://bailadembow.com/about</loc>
