@@ -83,6 +83,7 @@ export const GALLERY_IMAGES = [
 //                The 15:15 finalising task was cut off after 6 s, so this was done by hand the day after.
 //   2026-12-14 — Rotterdam Maassilo (6 Feb 2027): new poster, text and venue updated (Platform 3 dropped)
 //   2026-12-14 — Groningen Huize Maas (12 Dec) removed (past)
+//   2026-12-20 — Den Haag Westwood (16 Jan 2027) and Amsterdam Supperclub (30 Jan 2027) added and published
 //   Keep EVENTS in date order (pages also sort by date when rendering).
 //
 // The /events/PadelXReggaeton standalone route still exists in App.js for
@@ -124,6 +125,40 @@ export const ALL_EVENTS = [
     price_from: "",
     price_door: "",
     image_url: "/images/events/rotterdam-reverse-nye-dec31-2026.png"
+  },
+  {
+    id: "denhaag-westwood-jan16-2027",
+    customSlug: "den-haag-16-january-2027",
+    city: "Den Haag",
+    venue: "Westwood, Laan van Poot 7, Den Haag",
+    date: "2027-01-16",
+    time: "23:30 – 04:30",
+    title: "WESTWOOD // DEN HAAG",
+    tagline: "Reggaeton, dembow y hits latinos hasta las 04:30.",
+    og_image: "/images/og/og-denhaag-jan16.jpg",
+    description: "¡DEN HAAG, PREPÁRATE PA'L PERREO! Baila Dembow is back at Westwood on Saturday, January 16th. We’re playing reggaeton, dembow and Latin hits until 04:30, with Bad Bunny, Karol G, El Alfa and all the songs you scream with your friends. Early bird is the cheapest ticket, and the price goes up every time a round sells out, so get yours today. 📍 Location: Westwood, Laan van Poot 7, Den Haag · 🗓️ Date: Saturday, January 16, 2027 · ⏰ Time: 23:30 till 04:30 · 🔞 18+ event, ID required.",
+    ticket_url: "https://weeztix.shop/rw9qseqg",
+    status: "upcoming",
+    price_from: "",
+    price_door: "",
+    image_url: "/images/events/denhaag-westwood-jan16-2027.png"
+  },
+  {
+    id: "amsterdam-supperclub-jan30-2027",
+    customSlug: "amsterdam-30-january-2027",
+    city: "Amsterdam",
+    venue: "Supperclub, Singel 460, Amsterdam",
+    date: "2027-01-30",
+    time: "23:30 – 05:00",
+    title: "SUPPERCLUB // AMSTERDAM",
+    tagline: "El último sábado de enero. Pa' perrear hasta las 05:00.",
+    og_image: "/images/og/og-supperclub-jan30.jpg",
+    description: "¡AMSTERDAM, ESTA NOCHE ES PA' PERREAR! Baila Dembow returns to Supperclub on Saturday, January 30th, with reggaeton, dembow and Latin hits until 05:00. Expect Daddy Yankee, Rauw Alejandro, Karol G, El Alfa and a dance floor full of people who know every word. It’s the last Saturday of January, so get your friends together and make it a big one. Early bird is the cheapest ticket, and you’ll pay more if you wait. 📍 Location: Supperclub, Singel 460, Amsterdam · 🗓️ Date: Saturday, January 30, 2027 · ⏰ Time: 23:30 till 05:00 · 🔞 18+ event, ID required.",
+    ticket_url: "https://weeztix.shop/z9xgcjv6",
+    status: "upcoming",
+    price_from: "",
+    price_door: "",
+    image_url: "/images/events/amsterdam-supperclub-jan30-2027.png"
   },
   {
     id: "rotterdam-maassilo-feb6-2027",

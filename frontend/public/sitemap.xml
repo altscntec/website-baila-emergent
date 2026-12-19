@@ -82,6 +82,30 @@
     </image:image>
   </url>
 
+  <!-- Event: Baila Dembow Den Haag - Westwood - Jan 16, 2027 -->
+  <url>
+    <loc>https://bailadembow.com/events/den-haag-16-january-2027</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://bailadembow.com/images/events/denhaag-westwood-jan16-2027.png</image:loc>
+      <image:title>Latin Event Den Haag - Baila Dembow at Westwood - January 16 2027</image:title>
+    </image:image>
+  </url>
+
+  <!-- Event: Baila Dembow Amsterdam - Supperclub - Jan 30, 2027 -->
+  <url>
+    <loc>https://bailadembow.com/events/amsterdam-30-january-2027</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://bailadembow.com/images/events/amsterdam-supperclub-jan30-2027.png</image:loc>
+      <image:title>Latin Event Amsterdam - Baila Dembow at Supperclub - January 30 2027</image:title>
+    </image:image>
+  </url>
+
   <!-- Event: Baila Dembow Rotterdam - Maassilo - Feb 6, 2027 -->
   <url>
     <loc>https://bailadembow.com/events/rotterdam-6-february-2027</loc>
