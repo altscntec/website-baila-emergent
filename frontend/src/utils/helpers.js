@@ -63,13 +63,13 @@ export const daysUntilEvent = (iso, now = new Date()) => {
 // Computed automatically from the event date. A sold-out event always shows SOLD OUT and
 // overrides urgency (sold-out is set by hand, never auto-changed).
 //   > 10 days  -> default "Get Tickets"
-//   6-10 days  -> countdown pill (top-right) + CTA "Tickets Running Low"
-//   2-5 days   -> countdown pill (top-right) + CTA "Last Tickets"
+//   7-10 days  -> countdown pill (top-right) + CTA "Tickets Running Low"
+//   2-6 days   -> "This <Weekday>" badge (top-left) + CTA "Last Tickets"  (less than a week left)
 //   1 day      -> "Tomorrow" badge (top-left)
 //   day-of     -> "TONIGHT" badge (top-left, all caps)
 // A manual status === 'almost_sold_out' bumps the CTA to "Last Tickets" even when far out.
 // Returns: { soldOut, almost, days, corner, countdown, cta }
-//   corner    = top-left takeover label ('TONIGHT' | 'Tomorrow' | null)
+//   corner    = top-left takeover label ('TONIGHT' | 'Tomorrow' | 'This Friday' | ... | null)
 //   countdown = top-right pill text ('In N days' | null)
 //   cta       = ticket button text
 export const eventUrgency = (event, now = new Date()) => {
@@ -84,7 +84,7 @@ export const eventUrgency = (event, now = new Date()) => {
   if (days !== null && days >= 0) {
     if (days === 0) { corner = 'TONIGHT'; cta = 'Last Tickets'; }
     else if (days === 1) { corner = 'Tomorrow'; cta = 'Last Tickets'; }
-    else if (days <= 5) { countdown = `In ${days} days`; cta = 'Last Tickets'; }
+    else if (days <= 6) { corner = `This ${eventDay(event.date).toLocaleDateString('en-US', { weekday: 'long' })}`; cta = 'Last Tickets'; }
     else if (days <= 10) { countdown = `In ${days} days`; cta = 'Tickets Running Low'; }
   }
   if (almost && cta === 'Get Tickets') cta = 'Last Tickets';
