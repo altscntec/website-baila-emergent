@@ -49,3 +49,44 @@ export const generateEventSlug = (event) => {
 export const getEventBySlug = (slug, events) => {
   return events.find(event => generateEventSlug(event) === slug);
 };
+
+// Whole calendar days from "now" (local) to the event's day. 0 = today, 1 = tomorrow, negative = past.
+// Both sides are pinned to local noon so DST and timezone never shift the day boundary.
+export const daysUntilEvent = (iso, now = new Date()) => {
+  if (!iso) return null;
+  const ev = eventDay(iso); // local noon of the event day
+  const t = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0, 0);
+  return Math.round((ev - t) / 86400000);
+};
+
+// Standardised ticket-urgency rule for EVERY event listing (Hari, 20 Dec 2026).
+// Computed automatically from the event date. A sold-out event always shows SOLD OUT and
+// overrides urgency (sold-out is set by hand, never auto-changed).
+//   > 10 days  -> default "Get Tickets"
+//   6-10 days  -> countdown pill (top-right) + CTA "Tickets Running Low"
+//   2-5 days   -> countdown pill (top-right) + CTA "Last Tickets"
+//   1 day      -> "Tomorrow" badge (top-left)
+//   day-of     -> "TONIGHT" badge (top-left, all caps)
+// A manual status === 'almost_sold_out' bumps the CTA to "Last Tickets" even when far out.
+// Returns: { soldOut, almost, days, corner, countdown, cta }
+//   corner    = top-left takeover label ('TONIGHT' | 'Tomorrow' | null)
+//   countdown = top-right pill text ('In N days' | null)
+//   cta       = ticket button text
+export const eventUrgency = (event, now = new Date()) => {
+  const soldOut = !!(event && (event.sold_out || event.status === 'sold_out'));
+  const almost = !!(event && event.status === 'almost_sold_out');
+  const days = event ? daysUntilEvent(event.date, now) : null;
+  if (soldOut) return { soldOut: true, almost: false, days, corner: null, countdown: null, cta: 'Sold Out' };
+
+  let corner = null;
+  let countdown = null;
+  let cta = 'Get Tickets';
+  if (days !== null && days >= 0) {
+    if (days === 0) { corner = 'TONIGHT'; cta = 'Last Tickets'; }
+    else if (days === 1) { corner = 'Tomorrow'; cta = 'Last Tickets'; }
+    else if (days <= 5) { countdown = `In ${days} days`; cta = 'Last Tickets'; }
+    else if (days <= 10) { countdown = `In ${days} days`; cta = 'Tickets Running Low'; }
+  }
+  if (almost && cta === 'Get Tickets') cta = 'Last Tickets';
+  return { soldOut: false, almost, days, corner, countdown, cta };
+};

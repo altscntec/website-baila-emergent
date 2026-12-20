@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Instagram, Facebook, Globe, Headphones, MessageCircle, Share2, Check, ChevronRight } from 'lucide-react';
 import { EVENTS, CONSENT_KEY, BUNNY_LOGO } from '../../utils/constants';
+import { eventUrgency } from '../../utils/helpers';
 import { trackTicketClick } from '../../utils/tracking';
 
 // Link-in-bio page (/links). Standalone: no site nav, no floating CTA.
@@ -94,6 +95,11 @@ const css = `
 .lk-date span{font-size:9px;font-weight:800;letter-spacing:.1em;color:#ff8ac4}
 .lk-tag{position:absolute;top:8px;right:8px;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:800;background:#ff4fa3;color:#fff}
 .lk-tag.dark{background:rgba(11,7,16,.82)}
+.lk-tag.count{background:rgba(11,7,16,.82);border:1px solid rgba(255,255,255,.28)}
+.lk-corner{position:absolute;top:40px;left:8px;padding:4px 9px;border-radius:8px;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#ff2d7e,#ff8a3d);box-shadow:0 2px 10px rgba(255,45,126,.5)}
+.lk-corner.today{background:linear-gradient(90deg,#ff1f4b,#ff7a1f);animation:lkpulse 1.4s ease-in-out infinite}
+@keyframes lkpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.lk-corner.today{animation:none}}
 .lk-evb{padding:10px 11px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
 .lk-evn{font:400 16px/1.1 Anton,sans-serif;letter-spacing:.2px;text-transform:uppercase}
 .lk-evm{font-size:11.5px;line-height:1.35;color:rgba(255,255,255,.78);font-weight:600}
@@ -188,9 +194,9 @@ export const LinksPage = () => {
                 const { m, d } = parseDay(e.date);
                 const name = e.title.split('//')[0].trim();
                 const venue = (e.venue || '').split(',')[0];
-                const days = today === null ? null : dayNumber(e.date) - today;
                 const soldOut = e.sold_out || e.status === 'sold_out';
-                const tag = soldOut ? 'SOLD OUT' : days === 0 ? 'TONIGHT 🔥' : days === 1 ? 'TOMORROW' : days !== null && days <= 14 ? `in ${days} days` : null;
+                // Date-based urgency is client-only (today !== null) so the prerendered HTML never bakes a stale countdown.
+                const urg = today === null ? null : eventUrgency(e);
                 const link = { id: e.id, title: e.title, url: e.ticket_url, ticket: !soldOut };
                 return (
                   <a key={e.id} className="lk-ev" href={e.ticket_url} target="_blank" rel="noopener noreferrer"
@@ -199,12 +205,15 @@ export const LinksPage = () => {
                     <div className="lk-poster">
                       <img src={`/links/t/${e.id}.jpg`} alt="" width="360" height="450" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
                       <div className="lk-date"><b>{d}</b><span>{MONTHS[m]}</span></div>
-                      {tag && <div className={`lk-tag ${soldOut ? 'dark' : ''}`}>{tag}</div>}
+                      {soldOut
+                        ? <div className="lk-tag dark">SOLD OUT</div>
+                        : urg?.countdown && <div className="lk-tag count">{urg.countdown}</div>}
+                      {urg?.corner && <div className={`lk-corner ${urg.days === 0 ? 'today' : ''}`}>{urg.corner}</div>}
                     </div>
                     <div className="lk-evb">
                       <div className="lk-evn">{name}</div>
                       <div className="lk-evm">📍 {e.city}{venue ? ` · ${venue}` : ''}<br />🕚 {(e.time || '').replace(/\s/g, '')}</div>
-                      <div className="lk-cta"><span className={soldOut ? 'off' : ''}>{soldOut ? 'Sold out' : '🎟️ Get tickets'}</span></div>
+                      <div className="lk-cta"><span className={soldOut ? 'off' : ''}>{soldOut ? 'Sold out' : `🎟️ ${urg?.cta || 'Get Tickets'}`}</span></div>
                     </div>
                   </a>
                 );

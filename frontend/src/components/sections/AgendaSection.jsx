@@ -1,5 +1,5 @@
-import { eventDay } from '../../utils/helpers';
-import { useRef } from 'react';
+import { eventDay, eventUrgency } from '../../utils/helpers';
+import { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { trackTicketClick } from '../../utils/tracking';
 import { SoldOutCta } from '../common/SoldOutCta';
@@ -10,6 +10,9 @@ const formatDate = (date) =>
 export const AgendaSection = ({ events }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  // Date-based urgency is client-only so the prerendered HTML never bakes a stale countdown.
+  const [now, setNow] = useState(null);
+  useEffect(() => setNow(new Date()), []);
 
   return (
     <section id="agenda" className="py-24 md:py-32" ref={ref} data-testid="agenda-section" style={{ background: '#0A0A0A' }}>
@@ -50,7 +53,9 @@ export const AgendaSection = ({ events }) => {
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-5xl mx-auto">
-          {[...events].sort((a, b) => a.date.localeCompare(b.date)).map((event, index) => (
+          {[...events].sort((a, b) => a.date.localeCompare(b.date)).map((event, index) => {
+            const urg = now ? eventUrgency(event) : null;
+            return (
             <motion.div
               key={event.id}
               initial={{ opacity: 0, y: 40 }}
@@ -70,6 +75,12 @@ export const AgendaSection = ({ events }) => {
                 {event.sold_out && (
                   <span className="absolute top-8 -left-16 -rotate-[32deg] bg-[#FF3B30] text-white font-extrabold tracking-[0.3em] text-sm px-20 py-2 shadow-lg">SOLD OUT</span>
                 )}
+                {!event.sold_out && urg?.countdown && (
+                  <span className="absolute top-4 right-4 px-3 py-1.5 rounded-full text-xs font-extrabold bg-black/75 text-white border border-white/25 backdrop-blur-sm">{urg.countdown}</span>
+                )}
+                {!event.sold_out && urg?.corner && (
+                  <span className={`absolute top-4 left-4 px-3 py-1.5 rounded-lg text-xs font-extrabold uppercase tracking-[0.15em] text-white ${urg.days === 0 ? 'bg-[#FF1F4B] animate-pulse' : 'bg-gradient-to-r from-[#FF2D7E] to-[#FF8A3D]'}`}>{urg.corner}</span>
+                )}
               </div>
               <div className="p-6 md:p-8">
                 <h3 className="font-display text-white text-3xl md:text-4xl mb-2">{event.city}.</h3>
@@ -88,7 +99,7 @@ export const AgendaSection = ({ events }) => {
                     data-testid={`event-cta-${index}`}
                     onClick={() => trackTicketClick(event.title, event.ticket_url)}
                   >
-                    GET TICKETS
+                    {(urg?.cta || 'Get Tickets').toUpperCase()}
                   </a>
                 )}
                 {event.landing_page && (
@@ -102,7 +113,8 @@ export const AgendaSection = ({ events }) => {
                 )}
               </div>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Crawlable at-a-glance table — snippet-friendly summary of all dates */}

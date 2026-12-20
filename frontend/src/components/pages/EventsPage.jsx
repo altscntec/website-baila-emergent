@@ -1,14 +1,17 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { MapPin, Calendar, Clock, ArrowRight } from 'lucide-react';
 import { EventModal } from '../common/EventModal';
 import { FALLBACK_EVENTS } from '../../utils/constants';
-import { eventDay, generateEventSlug } from '../../utils/helpers';
+import { eventDay, generateEventSlug, eventUrgency } from '../../utils/helpers';
 import { trackTicketClick } from '../../utils/tracking';
 import { SoldOutCta } from '../common/SoldOutCta';
 
 export const EventsPage = ({ events: propEvents }) => {
   const events = propEvents || FALLBACK_EVENTS;
   const [selectedEvent, setSelectedEvent] = useState(null);
+  // Date-based urgency is client-only so the prerendered HTML never bakes a stale countdown.
+  const [now, setNow] = useState(null);
+  useEffect(() => setNow(new Date()), []);
 
   return (
     <>
@@ -48,7 +51,9 @@ export const EventsPage = ({ events: propEvents }) => {
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[...events].sort((a, b) => a.date.localeCompare(b.date)).map((event, index) => (
+            {[...events].sort((a, b) => a.date.localeCompare(b.date)).map((event, index) => {
+              const urg = now ? eventUrgency(event) : null;
+              return (
               <div key={event.id} className="event-card" data-testid={`events-page-card-${index}`}>
                 <a href={`/events/${generateEventSlug(event)}`} className="block">
                   <div className="relative h-56 overflow-hidden">
@@ -59,6 +64,16 @@ export const EventsPage = ({ events: propEvents }) => {
                         {event.sold_out ? 'Sold Out' : event.status === 'almost_sold_out' ? 'Almost Sold Out' : 'On Sale'}
                       </span>
                     </div>
+                    {!event.sold_out && urg?.countdown && (
+                      <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-black/75 text-white border border-white/25 backdrop-blur-sm">
+                        {urg.countdown}
+                      </div>
+                    )}
+                    {!event.sold_out && urg?.corner && (
+                      <div className={`absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider text-white ${urg.days === 0 ? 'bg-[#FF1F4B] animate-pulse' : 'bg-gradient-to-r from-[#FF2D7E] to-[#FF8A3D]'}`}>
+                        {urg.corner}
+                      </div>
+                    )}
                   </div>
                 </a>
                 <div className="p-6">
@@ -90,7 +105,7 @@ export const EventsPage = ({ events: propEvents }) => {
                           className="flex items-center gap-1 text-[#FF0080] font-semibold hover:gap-2 transition-all"
                           onClick={() => trackTicketClick(event.title, event.ticket_url)}
                         >
-                          Get Tickets <ArrowRight size={16} />
+                          {urg?.cta || 'Get Tickets'} <ArrowRight size={16} />
                         </a>
                       )}
                     </div>
@@ -102,7 +117,8 @@ export const EventsPage = ({ events: propEvents }) => {
                   )}
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
           
           {/* Wording approved by Hari (Developer Brief, Oct 2026, section D) */}
