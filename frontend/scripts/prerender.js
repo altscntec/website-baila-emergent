@@ -27,6 +27,7 @@ const STATIC_ROUTES = [
   '/press',
   '/terms',
   '/privacy',
+  '/links',
   '/latin-event-amsterdam',
   '/latin-event-rotterdam',
   '/experiences/live-tribute',

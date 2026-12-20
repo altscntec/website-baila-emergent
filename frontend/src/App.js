@@ -35,6 +35,7 @@ import { UnsubscribePage } from "./quiz/UnsubscribePage";
 import { Halloween2027Page, H27UnsubscribePage } from "./halloween2027/Halloween2027Page";
 import { MomentsPage } from "./moments/MomentsPage";
 import { MomentsUploadPage } from "./moments/MomentsUploadPage";
+import { LinksPage } from "./components/pages/LinksPage";
 
 // ---------------------------------------------------------------------------
 // Path-based routing (real URLs, crawlable + prerenderable).
@@ -276,7 +277,9 @@ function App() {
   // Moments photo library (/moments, "Hemos tirado muchas fotos") and its owner upload page: unlisted, link-only, noindex, no site chrome.
   const isMomentsAlbum = effectivePath === "/moments" || effectivePath.startsWith("/moments/");
   const isMomentsRoute = isMomentsAlbum || effectivePath === "/moments-upload";
-  const isStandalonePage = isKingsdayPage || isPadelPage || isQuizRoute || isH27Route || isMomentsRoute;
+  // Link-in-bio page (/links), the Linktree replacement: standalone, no site chrome.
+  const isLinksRoute = effectivePath === "/links";
+  const isStandalonePage = isKingsdayPage || isPadelPage || isQuizRoute || isH27Route || isMomentsRoute || isLinksRoute;
 
   const currentEvent = isEventPage && !isStandalonePage && eventSlug ? getEventBySlug(eventSlug, events) : null;
   const seoMeta = routeSeo(effectivePath, currentEvent);
@@ -317,6 +320,13 @@ function App() {
           path="/halloween/quiz"
         />
       )}
+      {isLinksRoute && (
+        <Seo
+          title="Baila Dembow | Links"
+          description="All Baila Dembow tickets, events and socials in one place."
+          path="/links"
+        />
+      )}
       {isMomentsRoute && (
         <Seo
           noindex
@@ -336,7 +346,9 @@ function App() {
       <div className="grain-overlay" />
       {!isStandalonePage && <Navigation currentPath={effectivePath} />}
       <main>
-        {isMomentsAlbum ? (
+        {isLinksRoute ? (
+          <LinksPage />
+        ) : isMomentsAlbum ? (
           <MomentsPage />
         ) : effectivePath === "/moments-upload" ? (
           <MomentsUploadPage />
