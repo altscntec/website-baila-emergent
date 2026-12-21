@@ -22,6 +22,8 @@ const PORT = 45678;
 const STATIC_ROUTES = [
   '/',
   '/events',
+  '/archive',
+  '/contact',
   '/halloween',
   '/about',
   '/press',
