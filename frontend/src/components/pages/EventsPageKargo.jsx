@@ -92,6 +92,9 @@ export const EventsPageKargo = ({ events = [] }) => {
     const rail = root?.querySelector("#rail");
     const hint = root?.querySelector("#hint");
     if (!wrap || !rail || list.length === 0) return;
+    // Mobile shows a plain vertical stack (CSS); skip the drag / 3D / loop
+    // rig so it never hijacks native vertical scrolling.
+    if (window.innerWidth <= 760) return;
 
     const n = list.length;
     const children = () => [...rail.children];
@@ -203,6 +206,7 @@ export const EventsPageKargo = ({ events = [] }) => {
         key={`${pass}-${e.id}`}
         className={`card ev soon${on ? " on" : ""}${flag ? " has-flag" : ""}`}
         data-cat={cat}
+        data-pass={pass}
         href={`/events/${slugOf(e)}`}
         aria-disabled={soldOut || !e.ticket_url ? "true" : undefined}
       >
