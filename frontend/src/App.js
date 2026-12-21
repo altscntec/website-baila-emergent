@@ -127,7 +127,7 @@ const halloweenCard = () => ({
 const routeSeo = (path, event) => {
   const seo = {
     "/": {
-      title: "Latin Event Amsterdam | Reggaeton & Dembow – Baila Dembow",
+      title: "Latin Event | Reggaeton & Dembow",
       description:
         "Baila Dembow is the leading Latin event in Amsterdam and the Netherlands. Reggaeton, dembow, salsa and bachata parties — see upcoming dates and get tickets.",
       ...sharedCard(),
