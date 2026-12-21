@@ -22,7 +22,7 @@ import { ExperiencesPage } from "./components/pages/ExperiencesPage";
 import { EventsPageKargo } from "./components/pages/EventsPageKargo";
 import { PressPage } from "./components/pages/PressPage";
 import { AboutUsPage } from "./components/pages/AboutUsPage";
-import { SingleEventPage } from "./components/pages/SingleEventPage";
+import { SingleEventPageKargo } from "./components/pages/SingleEventPageKargo";
 import { LatinEventAmsterdamPage, LatinEventRotterdamPage } from "./components/pages/SEOPages";
 import { KingsdayWeekenderPage } from "./components/pages/KingsdayWeekenderPage";
 import { PadelXReggaetonPage } from "./components/pages/PadelXReggaetonPage";
@@ -294,8 +294,11 @@ function App() {
   const isKargoHome = effectivePath === "/" || effectivePath === "";
   const isKargoExp = effectivePath === "/experiences";
   const isKargoEvents = effectivePath === "/events";
-  const isKargo = isKargoHome || isKargoExp || isKargoEvents;
-  const kargoPage = isKargoHome ? "home" : isKargoExp ? "exp" : isKargoEvents ? "events" : null;
+  // A single-event detail page (/events/<slug>) that isn't one of the bespoke
+  // standalone landing pages (Kingsday, Padel) — these get the dark kargo layout.
+  const isKargoEventDetail = isEventPage && !!eventSlug && !isKingsdayPage && !isPadelPage;
+  const isKargo = isKargoHome || isKargoExp || isKargoEvents || isKargoEventDetail;
+  const kargoPage = isKargoHome ? "home" : isKargoExp ? "exp" : isKargoEvents ? "events" : isKargoEventDetail ? "event" : null;
 
   const currentEvent = isEventPage && !isStandalonePage && eventSlug ? getEventBySlug(eventSlug, events) : null;
   const seoMeta = routeSeo(effectivePath, currentEvent);
@@ -327,7 +330,7 @@ function App() {
   // Theme the document for kargo-redesign pages (scopes src/styles/kargo.css).
   useEffect(() => {
     const body = document.body;
-    const KARGO_PAGES = ["home", "exp", "events"];
+    const KARGO_PAGES = ["home", "exp", "events", "event"];
     if (kargoPage) {
       body.classList.add("kargo");
       body.dataset.page = kargoPage;
@@ -417,7 +420,7 @@ function App() {
         ) : isPadelPage ? (
           <PadelXReggaetonPage />
         ) : isEventPage && eventSlug ? (
-          <SingleEventPage eventSlug={eventSlug} events={events} />
+          <SingleEventPageKargo eventSlug={eventSlug} events={events} />
         ) : effectivePath === "/events" ? (
           <EventsPageKargo events={events} />
         ) : effectivePath === "/about" ? (
