@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { KargoDocPage } from './KargoDocPage';
 
 // Privacy notice (EN / ES / NL). Covers ticket orders, the Halloween quiz and the website's cookies. The controller details
 // are the ones already published on the Press page (House Decoded Events, KVK 67994725, ask@housedecoded.com).
@@ -55,7 +56,7 @@ const C = (retention) => ({
   },
 });
 
-export const PrivacyPage = () => {
+export const PrivacyPage = ({ events = [] }) => {
   const [lang, setLang] = useState(() => { try { const l = localStorage.getItem(LANG_KEY); return NAMES[l] ? l : 'en'; } catch (_) { return 'en'; } });
   const [retention, setRetention] = useState(null);
   useEffect(() => {
@@ -63,26 +64,26 @@ export const PrivacyPage = () => {
   }, []);
   const doc = C(retention)[lang];
   return (
-    <div className="min-h-screen bg-[#0A0A0A] pt-24" data-testid="privacy-page">
-      <div className="container-custom py-16">
-        <div className="flex justify-center gap-2 mb-6" role="group" aria-label="Language">
-          {Object.keys(NAMES).map((l) => (
-            <button key={l} type="button" lang={l} aria-pressed={l === lang} onClick={() => { setLang(l); try { localStorage.setItem(LANG_KEY, l); } catch (_) { /* ignore */ } }}
-              className={`px-4 py-2 rounded-full text-sm font-bold border ${l === lang ? 'bg-white text-black border-white' : 'border-gray-600 text-gray-300'}`}>{NAMES[l]}</button>
-          ))}
-        </div>
-        <h1 className="font-display text-4xl md:text-6xl mb-4 text-center text-white">{doc.title.toUpperCase()}</h1>
-        <p className="text-center text-gray-500 text-sm mb-16">{doc.updated}</p>
-        <div className="max-w-3xl mx-auto space-y-10" lang={lang}>
-          {doc.sections.map((s) => (
-            <section key={s.h}>
-              <h2 className="font-display text-2xl text-white mb-4">{s.h}</h2>
-              {s.p.map((x) => <p key={x} className="text-gray-400 leading-relaxed mb-3">{x}</p>)}
-              {s.ul && <ul className="space-y-2 text-gray-400 leading-relaxed">{s.ul.map((x) => <li key={x}>• {x}</li>)}</ul>}
-            </section>
-          ))}
-        </div>
+    <KargoDocPage events={events} corner={<>Privacy · <b>KVK 67994725</b></>} tex="/kargo/tex-club.webp">
+      <div className="langsw" role="group" aria-label="Language">
+        {Object.keys(NAMES).map((l) => (
+          <button key={l} type="button" lang={l} aria-pressed={l === lang}
+            className={l === lang ? 'on' : undefined}
+            onClick={() => { setLang(l); try { localStorage.setItem(LANG_KEY, l); } catch (_) { /* ignore */ } }}>{NAMES[l]}</button>
+        ))}
       </div>
-    </div>
+      <span className="kick">Privacy</span>
+      <h1>{doc.title}</h1>
+      <p className="upd">{doc.updated}</p>
+      <div lang={lang}>
+        {doc.sections.map((s) => (
+          <section key={s.h}>
+            <h2>{s.h}</h2>
+            {s.p.map((x) => <p key={x}>{x}</p>)}
+            {s.ul && <ul>{s.ul.map((x) => <li key={x}>{x}</li>)}</ul>}
+          </section>
+        ))}
+      </div>
+    </KargoDocPage>
   );
 };

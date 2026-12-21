@@ -99,3 +99,9 @@ body.kargo .ev-back a:hover{color:#fff}
   body.kargo .ev-hero{padding:120px 24px 6vh}
   body.kargo[data-page="event"] .nav .n1{margin-left:3vw}
 }
+
+/* v2: language switcher on the Privacy doc page */
+body.kargo .doc .langsw{display:flex;justify-content:center;gap:8px;margin:0 0 26px}
+body.kargo .doc .langsw button{font:inherit;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);padding:8px 14px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:transparent;cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+body.kargo .doc .langsw button:hover{color:#fff;border-color:rgba(255,255,255,.6)}
+body.kargo .doc .langsw button.on{color:#070607;background:#fff;border-color:#fff}
