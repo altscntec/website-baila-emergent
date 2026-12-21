@@ -60,6 +60,31 @@ export const EventsPageKargo = ({ events = [] }) => {
     return () => clearInterval(id);
   }, []);
 
+  // ----- keep every agenda title on ONE line: shrink only the ones that
+  // would wrap (short names stay at the full display size). -----
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const MIN = 22; // never go smaller than this
+    const fit = () => {
+      root.querySelectorAll(".ttl").forEach((el) => {
+        el.style.whiteSpace = "nowrap";
+        el.style.fontSize = ""; // reset to the CSS base before measuring
+        const base = parseFloat(getComputedStyle(el).fontSize) || 40;
+        const avail = el.clientWidth;
+        const full = el.scrollWidth;
+        if (avail > 0 && full > avail) {
+          el.style.fontSize = Math.max(MIN, (base * avail) / full).toFixed(2) + "px";
+        }
+      });
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    // Web fonts can land after first paint and change the measured width.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [list, now, filter]);
+
   // ----- the rail: drag / wheel / idle drift, seamless loop, 3D curve -----
   useEffect(() => {
     const root = rootRef.current;
