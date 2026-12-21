@@ -132,7 +132,7 @@ const routeSeo = (path, event) => {
     "/": {
       title: "Latin Event | Reggaeton & Dembow",
       description:
-        "Baila Dembow is the leading Latin event in Amsterdam and the Netherlands. Reggaeton, dembow, salsa and bachata parties — see upcoming dates and get tickets.",
+        "Baila Dembow is one of the leading Latin events in Amsterdam and the Netherlands. Reggaeton, dembow, salsa and bachata parties — see upcoming dates and get tickets.",
       ...sharedCard(),
     },
     "/events": {
@@ -175,7 +175,7 @@ const routeSeo = (path, event) => {
     },
     "/press": {
       title: "Press & Media | Baila Dembow",
-      description: "Press information, media assets and contact for Baila Dembow, the leading Latin event brand in the Netherlands.",
+      description: "Press information, media assets and contact for Baila Dembow, one of the leading Latin event brands in the Netherlands.",
     },
     "/privacy": {
       title: "Privacy Notice | Baila Dembow",

@@ -23,7 +23,7 @@ export const AboutPageKargo = ({ events = [] }) => (
     <span className="kick">About us</span>
     <h1>Where Latin culture <i>comes alive</i></h1>
     <p className="lead">There’s a moment, right when the bass drops, the CO2 cannon fires and confetti rains down on a 600-person dance floor, when you realise this isn’t just a party. <strong>This is a movement.</strong></p>
-    <p>Baila Dembow is the #1 leading Latin event in Amsterdam and the Netherlands, delivering sold-out nights of reggaeton, dembow, Latin urban hits, salsa, bachata and merengue that have turned first-timers into loyal regulars and transformed ordinary venues into pulsating Latin spaces.</p>
+    <p>Baila Dembow is one of the leading Latin events in Amsterdam and the Netherlands, delivering sold-out nights of reggaeton, dembow, Latin urban hits, salsa, bachata and merengue that have turned first-timers into loyal regulars and transformed ordinary venues into pulsating Latin spaces.</p>
     <p>Born from a deep love of Latin-Caribbean culture and built by <strong>House Decoded Events</strong>, Baila Dembow has grown from a local Amsterdam staple into a multi-city circuit spanning Rotterdam, Utrecht, Tilburg and London.</p>
     <p>If you’ve been searching for a Latin party in the Netherlands that actually delivers on its promise, you’ve found it.</p>
 

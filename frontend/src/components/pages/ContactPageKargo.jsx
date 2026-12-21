@@ -9,7 +9,7 @@ import "../../styles/kargo.css";
 const SUBJECTS = ["Booking", "Collaboration", "Press", "Tickets", "Other"];
 
 const FAQ = [
-  ["What is Baila Dembow?", "The leading Latin party series in the Netherlands: reggaeton, dembow and Latin Caribbean hits, from club takeovers to the XL editions at IJLAND and the annual Latin Halloween in Amsterdam."],
+  ["What is Baila Dembow?", "One of the leading Latin party series in the Netherlands: reggaeton, dembow and Latin Caribbean hits, from club takeovers to the XL editions at IJLAND and the annual Latin Halloween in Amsterdam."],
   ["Where do the parties happen?", "Amsterdam, Rotterdam, Den Haag, Groningen, Leiden, Eindhoven and beyond. The Agenda page has the next dates."],
   ["How much are tickets?", "Tickets start low for early birds and climb in tiers as the date comes closer. Booking early always gets the lowest price. Tickets are sold via Weeztix."],
   ["Are tickets refundable?", "No, except when an event is cancelled or postponed. You can resell on TicketSwap or pass your ticket on privately."],

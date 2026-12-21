@@ -13,8 +13,8 @@ export const PressPageKargo = ({ events = [] }) => (
     <h1>Baila Dembow <i>press kit</i></h1>
 
     <h2>About Baila Dembow</h2>
-    <p>Baila Dembow is the leading Latin event organiser in the Netherlands, pioneering the reggaeton and dembow party scene in Amsterdam, Rotterdam and beyond. Founded as a cultural movement, we bring authentic Caribbean music experiences to European audiences.</p>
-    <p>Our Latin party events feature world-class sound systems, professional dancers, CO2 blasts, confetti drops and an atmosphere that transports attendees to the heart of Latin America. We’ve hosted thousands of party-goers and continue to grow as the premier Latin event brand in the Netherlands.</p>
+    <p>Baila Dembow is one of the leading Latin event organisers in the Netherlands, pioneering the reggaeton and dembow party scene in Amsterdam, Rotterdam and beyond. Founded as a cultural movement, we bring authentic Caribbean music experiences to European audiences.</p>
+    <p>Our Latin party events feature world-class sound systems, professional dancers, CO2 blasts, confetti drops and an atmosphere that transports attendees to the heart of Latin America. We’ve hosted thousands of party-goers and continue to grow as a leading Latin event brand in the Netherlands.</p>
 
     <h2>Key facts</h2>
     <ul>

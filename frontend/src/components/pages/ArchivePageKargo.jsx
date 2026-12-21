@@ -7,7 +7,9 @@ import "../../styles/kargo.css";
 // Curated, static content — ported 1:1 from the redesign's archive.
 
 const BLOB = "https://ieg0wwosjnjoaw8k.public.blob.vercel-storage.com/moments";
-const yt = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+// An actual frame grabbed from the middle of the video (hq2.jpg), not the
+// creator's designed cover thumbnail (hqdefault.jpg).
+const yt = (id) => `https://i.ytimg.com/vi/${id}/hq2.jpg`;
 
 // pre/em -> the em half renders in italic serif, matching the agenda titles.
 const ARCHIVE = [

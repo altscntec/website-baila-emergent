@@ -199,7 +199,7 @@ export const FALLBACK_EVENTS = EVENTS;
 export const FAQS = [
   {
     q: "What is the best Latin event in Amsterdam?",
-    a: "Baila Dembow is the leading Latin event in Amsterdam and the Netherlands, running sold-out reggaeton and dembow parties since 2018. Over 25,000 fans have joined our events, from club takeovers to the XL editions at IJland and the annual Amsterdam Latin Halloween Festival.",
+    a: "Baila Dembow is one of the leading Latin events in Amsterdam and the Netherlands, running sold-out reggaeton and dembow parties since 2018. Over 25,000 fans have joined our events, from club takeovers to the XL editions at IJland and the annual Amsterdam Latin Halloween Festival.",
   },
   {
     q: "Where can I find Latin party events in the Netherlands?",

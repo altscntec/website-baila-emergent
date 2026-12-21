@@ -104,7 +104,7 @@ export const HeroSection = () => {
           transition={{ duration: 0.6, delay: 1.1 }}
           className="text-white/60 text-sm mt-14 max-w-xl mx-auto"
         >
-          The leading Latin event in Amsterdam &amp; the Netherlands — 25,000+ dancers since 2018.
+          One of the leading Latin events in Amsterdam &amp; the Netherlands — 25,000+ dancers since 2018.
         </motion.p>
       </div>
     </section>
@@ -132,7 +132,7 @@ export const LatinEventSection = () => {
               <span className="gradient-text">Latin Event in Amsterdam</span> & Netherlands
             </h1>
             <p className="text-gray-600 text-lg leading-relaxed mb-6">
-              Baila Dembow is the leading <strong>Latin Event in Amsterdam</strong> and the <strong>Netherlands</strong>.
+              Baila Dembow is one of the leading <strong>Latin Events in Amsterdam</strong> and the <strong>Netherlands</strong>.
               We bring the authentic sounds of <strong>Reggaeton</strong> and <strong>Dembow</strong> to Dutch dance floors,
               creating the ultimate <strong>Latin Party</strong> experience. From <strong>Amsterdam</strong> to <strong>Rotterdam</strong>,
               our events unite thousands of Latin music lovers for nights of non-stop dancing, world-class production,
