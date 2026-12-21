@@ -41,28 +41,36 @@ export const HomePage = () => {
     const home = root.querySelector(".home");
     const intro = root.querySelector("#intro");
     const iv = root.querySelector("#iv");
+    // The intro film plays on the first visit, then at most once per 24h
+    // (not once per browser session). Tracked by a timestamp in localStorage.
+    const INTRO_KEY = "bd_intro_ts";
+    const DAY = 24 * 60 * 60 * 1000;
+    let lastSeen = 0;
+    try { lastSeen = Number(localStorage.getItem(INTRO_KEY)) || 0; } catch (e) {}
+    const showIntro = !reduce && Date.now() - lastSeen >= DAY;
     const done = () => {
       if (!intro || intro.classList.contains("out")) return;
       intro.classList.add("out");
-      try { sessionStorage.bd_intro = "1"; } catch (e) {}
+      // Mark "seen" on completion (not at start) so the 24h window resets only
+      // after it actually played — and so React StrictMode's double-mount in dev
+      // doesn't gate the intro off on the second invocation.
+      try { localStorage.setItem(INTRO_KEY, String(Date.now())); } catch (e) {}
       body.classList.remove("pre");
       home && home.classList.add("enter");
       timers.push(setTimeout(() => { if (iv) try { iv.pause(); } catch (_) {} }, 1000));
     };
-    let seen = false;
-    try { seen = sessionStorage.bd_intro === "1"; } catch (e) {}
-    if (seen || reduce) {
+    if (!showIntro) {
       if (intro) intro.classList.add("out");
       body.classList.remove("pre");
       home && home.classList.add("enter");
-      if (iv) try { iv.pause(); } catch (_) {}
     } else if (intro) {
+      if (iv) iv.src = "/kargo/promo.mp4"; // only load the film when it will actually play
       let started = false;
       const go = () => {
         if (started) return;
         started = true;
         intro.classList.add("run");
-        timers.push(setTimeout(done, 3900));
+        timers.push(setTimeout(done, 6000)); // 6-second intro
       };
       if (iv) {
         iv.addEventListener("playing", go, { once: true });
@@ -109,16 +117,28 @@ export const HomePage = () => {
         cleanups.push(() => { p.removeEventListener("mouseenter", enter); p.removeEventListener("mouseleave", leave); });
       });
     } else {
-      const io = new IntersectionObserver((es) => {
-        es.forEach((e) => {
-          const p = e.target, pv = p.querySelector(".pv");
-          if (!pv) return;
-          if (e.isIntersecting) { if (!pv.src && pv.dataset.src) pv.src = pv.dataset.src; const pr = pv.play(); if (pr && pr.catch) pr.catch(() => {}); p.classList.add("play"); }
-          else { p.classList.remove("play"); try { pv.pause(); } catch (_) {} }
-        });
-      }, { threshold: 0.5 });
-      panels.forEach((p) => io.observe(p));
-      cleanups.push(() => io.disconnect());
+      // touch devices (no hover): tap a strip to play its clip, tap again to stop.
+      // Only one plays at a time — nothing auto-plays until the user touches it.
+      const stopAll = () => panels.forEach((o) => {
+        o.classList.remove("play");
+        const ov = o.querySelector(".pv");
+        if (ov) try { ov.pause(); } catch (_) {}
+      });
+      panels.forEach((p) => {
+        const pv = p.querySelector(".pv");
+        if (!pv) return;
+        const toggle = () => {
+          const wasPlaying = p.classList.contains("play");
+          stopAll();
+          if (!wasPlaying) {
+            if (!pv.src && pv.dataset.src) pv.src = pv.dataset.src;
+            const pr = pv.play(); if (pr && pr.catch) pr.catch(() => {});
+            p.classList.add("play");
+          }
+        };
+        p.addEventListener("click", toggle);
+        cleanups.push(() => p.removeEventListener("click", toggle));
+      });
     }
 
     return () => {
@@ -133,7 +153,7 @@ export const HomePage = () => {
       {/* intro film + liquid-glass seal */}
       <div className="intro" id="intro">
         <div className="iv">
-          <video id="iv" src="/kargo/promo.mp4" poster="/kargo/promo-poster.jpg" muted playsInline autoPlay />
+          <video id="iv" poster="/kargo/promo-poster.jpg" muted playsInline preload="none" />
         </div>
         <div className="iseal" aria-hidden="true"><span className="iseal-shine" /></div>
         <span className="iskip">Enter</span>

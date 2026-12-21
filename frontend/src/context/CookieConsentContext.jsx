@@ -65,7 +65,7 @@ const CookieConsentBanner = ({ onConsent, showPreferences, setShowPreferences })
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 100 }}
         transition={{ duration: 0.4, ease: "easeOut" }}
-        className="fixed inset-0 z-[9999] flex items-end justify-center p-4 pointer-events-none"
+        className="fixed inset-0 z-[9999] flex items-end justify-center p-4 pointer-events-none normal-case tracking-normal"
         data-testid="cookie-banner"
       >
         <div className="pointer-events-auto w-full max-w-2xl">
@@ -73,47 +73,47 @@ const CookieConsentBanner = ({ onConsent, showPreferences, setShowPreferences })
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden"
+              className="rounded-2xl overflow-hidden border border-white/15 bg-[#0e0d10]/85 backdrop-blur-xl shadow-2xl"
             >
-              <div className="h-1 bg-gradient-to-r from-[#FF0080] via-[#FF4D4D] to-[#8B5CF6]" />
-              
-              <div className="p-6">
-                <div className="flex items-start gap-4 mb-5">
-                  <div className="p-2 bg-gradient-to-br from-[#FF0080]/10 to-[#8B5CF6]/10 rounded-xl">
-                    <Shield className="w-6 h-6 text-[#FF0080]" />
+              <div className="h-px bg-white/25" />
+
+              <div className="p-5">
+                <div className="flex items-start gap-3 mb-4">
+                  <div className="p-2 bg-white/10 rounded-xl shrink-0">
+                    <Shield className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-display text-xl text-gray-900 mb-1">We value your privacy</h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
+                    <h3 className="font-display text-base text-white mb-1">We value your privacy</h3>
+                    <p className="text-xs text-white/60 leading-relaxed">
                       We use cookies to enhance your experience, analyze site traffic, and for marketing purposes.
                       You can choose which cookies to accept. By accepting, you also agree to our{' '}
-                      <a href="/terms" className="underline underline-offset-2 hover:text-[#FF0080]">
+                      <a href="/terms" className="underline underline-offset-2 text-white/80 hover:text-white">
                         Terms &amp; Conditions
                       </a>.
                     </p>
                   </div>
                 </div>
-                
-                <div className="flex flex-col sm:flex-row gap-3">
+
+                <div className="flex flex-col sm:flex-row gap-2.5">
                   <button
                     onClick={handleRejectAll}
-                    className="flex-1 px-5 py-3 rounded-xl border-2 border-gray-200 text-gray-700 font-semibold text-sm hover:border-gray-300 hover:bg-gray-50 transition-all duration-200"
+                    className="flex-1 px-5 py-2.5 rounded-full border border-white/25 text-white/85 font-medium text-xs hover:bg-white/10 transition-all duration-200"
                     data-testid="cookie-reject-all"
                   >
                     Reject all
                   </button>
                   <button
                     onClick={handleAcceptAll}
-                    className="flex-1 px-5 py-3 rounded-xl bg-gradient-to-r from-[#FF0080] to-[#8B5CF6] text-white font-semibold text-sm hover:opacity-90 transition-all duration-200 shadow-lg shadow-[#FF0080]/20"
+                    className="flex-1 px-5 py-2.5 rounded-full bg-white text-[#141018] font-semibold text-xs hover:bg-white/90 transition-all duration-200"
                     data-testid="cookie-accept-all"
                   >
                     Accept all
                   </button>
                 </div>
-                
+
                 <button
                   onClick={() => setShowPreferences(true)}
-                  className="w-full mt-3 px-4 py-2 text-sm text-gray-500 hover:text-[#FF0080] transition-colors flex items-center justify-center gap-2"
+                  className="w-full mt-2.5 px-4 py-2 text-xs text-white/50 hover:text-white transition-colors flex items-center justify-center gap-2"
                   data-testid="cookie-manage-preferences"
                 >
                   <Settings className="w-4 h-4" />
@@ -125,47 +125,47 @@ const CookieConsentBanner = ({ onConsent, showPreferences, setShowPreferences })
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden max-h-[80vh] overflow-y-auto"
+              className="rounded-2xl overflow-hidden border border-white/15 bg-[#0e0d10]/90 backdrop-blur-xl shadow-2xl max-h-[80vh] overflow-y-auto"
             >
-              <div className="h-1 bg-gradient-to-r from-[#FF0080] via-[#FF4D4D] to-[#8B5CF6]" />
-              
-              <div className="p-6">
-                <div className="flex items-center justify-between mb-6">
-                  <h3 className="font-display text-xl text-gray-900">Cookie Preferences</h3>
+              <div className="h-px bg-white/25" />
+
+              <div className="p-5">
+                <div className="flex items-center justify-between mb-5">
+                  <h3 className="font-display text-lg text-white">Cookie Preferences</h3>
                   <button
                     onClick={() => setShowPreferences(false)}
-                    className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                    className="p-2 hover:bg-white/10 rounded-lg transition-colors"
                   >
-                    <X className="w-5 h-5 text-gray-500" />
+                    <X className="w-5 h-5 text-white/70" />
                   </button>
                 </div>
                 
                 {/* Necessary Cookies */}
-                <div className="mb-4 p-4 bg-gray-50 rounded-xl">
+                <div className="mb-3 p-4 bg-white/5 rounded-xl">
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-3">
-                      <div className="p-1.5 bg-green-100 rounded-lg">
-                        <Shield className="w-4 h-4 text-green-600" />
+                      <div className="p-1.5 bg-white/10 rounded-lg">
+                        <Shield className="w-4 h-4 text-white/80" />
                       </div>
-                      <span className="font-semibold text-gray-900">Necessary</span>
+                      <span className="font-semibold text-white">Necessary</span>
                     </div>
-                    <span className="text-xs font-medium text-green-600 bg-green-100 px-2 py-1 rounded-full">
+                    <span className="text-[10px] font-medium text-white/70 bg-white/10 px-2 py-1 rounded-full">
                       Always active
                     </span>
                   </div>
-                  <p className="text-sm text-gray-600 ml-10">
+                  <p className="text-xs text-white/55 ml-10">
                     Essential for the website to function properly. Cannot be disabled.
                   </p>
                 </div>
                 
                 {/* Analytics Cookies */}
-                <div className="mb-4 p-4 bg-gray-50 rounded-xl">
+                <div className="mb-3 p-4 bg-white/5 rounded-xl">
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-3">
-                      <div className="p-1.5 bg-blue-100 rounded-lg">
-                        <BarChart3 className="w-4 h-4 text-blue-600" />
+                      <div className="p-1.5 bg-white/10 rounded-lg">
+                        <BarChart3 className="w-4 h-4 text-white/80" />
                       </div>
-                      <span className="font-semibold text-gray-900">Analytics</span>
+                      <span className="font-semibold text-white">Analytics</span>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
@@ -175,22 +175,22 @@ const CookieConsentBanner = ({ onConsent, showPreferences, setShowPreferences })
                         className="sr-only peer"
                         data-testid="cookie-analytics-toggle"
                       />
-                      <div className="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-[#FF0080] peer-checked:to-[#8B5CF6]"></div>
+                      <div className="w-11 h-6 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-white peer-checked:after:bg-[#141018]"></div>
                     </label>
                   </div>
-                  <p className="text-sm text-gray-600 ml-10">
+                  <p className="text-xs text-white/55 ml-10">
                     Help us understand how visitors interact with our website.
                   </p>
                 </div>
                 
                 {/* Marketing Cookies */}
-                <div className="mb-6 p-4 bg-gray-50 rounded-xl">
+                <div className="mb-5 p-4 bg-white/5 rounded-xl">
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-3">
-                      <div className="p-1.5 bg-purple-100 rounded-lg">
-                        <Target className="w-4 h-4 text-purple-600" />
+                      <div className="p-1.5 bg-white/10 rounded-lg">
+                        <Target className="w-4 h-4 text-white/80" />
                       </div>
-                      <span className="font-semibold text-gray-900">Marketing</span>
+                      <span className="font-semibold text-white">Marketing</span>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
@@ -200,24 +200,24 @@ const CookieConsentBanner = ({ onConsent, showPreferences, setShowPreferences })
                         className="sr-only peer"
                         data-testid="cookie-marketing-toggle"
                       />
-                      <div className="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-[#FF0080] peer-checked:to-[#8B5CF6]"></div>
+                      <div className="w-11 h-6 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-white peer-checked:after:bg-[#141018]"></div>
                     </label>
                   </div>
-                  <p className="text-sm text-gray-600 ml-10">
+                  <p className="text-xs text-white/55 ml-10">
                     Used to show you relevant ads on other platforms (Meta, TikTok).
                   </p>
                 </div>
                 
-                <div className="flex gap-3">
+                <div className="flex gap-2.5">
                   <button
                     onClick={() => setShowPreferences(false)}
-                    className="flex-1 px-5 py-3 rounded-xl border-2 border-gray-200 text-gray-700 font-semibold text-sm hover:border-gray-300 hover:bg-gray-50 transition-all duration-200"
+                    className="flex-1 px-5 py-2.5 rounded-full border border-white/25 text-white/85 font-medium text-xs hover:bg-white/10 transition-all duration-200"
                   >
                     Cancel
                   </button>
                   <button
                     onClick={handleSavePreferences}
-                    className="flex-1 px-5 py-3 rounded-xl bg-gradient-to-r from-[#FF0080] to-[#8B5CF6] text-white font-semibold text-sm hover:opacity-90 transition-all duration-200 shadow-lg shadow-[#FF0080]/20"
+                    className="flex-1 px-5 py-2.5 rounded-full bg-white text-[#141018] font-semibold text-xs hover:bg-white/90 transition-all duration-200"
                     data-testid="cookie-save-preferences"
                   >
                     Save preferences
