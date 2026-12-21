@@ -1,165 +1,89 @@
-import { useEffect } from 'react';
-import { MapPin, Calendar, Ticket } from 'lucide-react';
-import { eventDay, generateEventSlug } from '../../utils/helpers';
+import { KargoDocPage } from "./KargoDocPage";
 
-export const LatinEventAmsterdamPage = ({ events }) => {
-  useEffect(() => {
-    // Head tags are set centrally by <Seo> in App.js
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.href = 'https://bailadembow.com/latin-event-amsterdam';
-  }, []);
+// City SEO landing pages (Kargo v2). Dark doc layout ported from the redesign;
+// the "Upcoming events" grid is driven by the real EVENTS filtered by city.
 
-  const amsterdamEvents = events?.filter(e => e.city === 'Amsterdam') || [];
+const fmtDate = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+const slugOf = (e) => e.customSlug || e.id;
+const shortVenue = (venue) => (venue || "").split(",")[0].trim();
+const titleOf = (e) => (e.title || "").split("//")[0].trim();
 
-  return (
-    <div className="min-h-screen bg-white pt-24">
-      <div className="container-custom py-16">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="font-display text-4xl md:text-6xl mb-6 text-center">
-            <span className="gradient-text">Latin Event in Amsterdam</span>
-          </h1>
-          
-          <p className="text-xl text-gray-600 text-center mb-12 leading-relaxed">
-            Experience the ultimate <strong>Latin Event in Amsterdam</strong> with Baila Dembow – 
-            the Netherlands' premier <strong>Reggaeton</strong> and <strong>Dembow</strong> party brand.
-          </p>
-
-          <div className="prose prose-lg max-w-none mb-12">
-            <h2 className="font-display text-2xl mb-4">The Best Latin Party in Amsterdam</h2>
-            <p className="text-gray-600 mb-6">
-              Baila Dembow brings the authentic sounds of Latin music to Amsterdam's most iconic venues. 
-              Our events feature the hottest Reggaeton hits, pure Dembow energy, and the vibrant atmosphere of a true Latin Party.
-            </p>
-            
-            <h2 className="font-display text-2xl mb-4">Why Choose Baila Dembow Amsterdam?</h2>
-            <ul className="text-gray-600 space-y-2 mb-6">
-              <li><strong>Authentic Latin Music:</strong> Non-stop Reggaeton, Dembow, and Latin Urban beats</li>
-              <li><strong>World-Class Production:</strong> CO2 cannons, confetti, professional lighting and sound</li>
-              <li><strong>Premium Venues:</strong> IJland and other top Amsterdam locations</li>
-              <li><strong>Passionate Community:</strong> 25,000+ Latin music fans in the Netherlands</li>
-            </ul>
-          </div>
-
-          {amsterdamEvents.length > 0 && (
-            <div className="mb-12">
-              <h3 className="font-display text-xl mb-6 text-center">Upcoming Amsterdam Events</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {amsterdamEvents.map((event) => (
-                  <a key={event.id} href={`/events/${generateEventSlug(event)}`} className="event-card block hover:shadow-lg transition-shadow">
-                    <div className="relative h-48 overflow-hidden">
-                      <img src={event.image_url} alt={event.title} className="w-full h-full object-cover" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    </div>
-                    <div className="p-5">
-                      <h4 className="font-display text-lg mb-2">{event.title}</h4>
-                      <div className="flex items-center gap-4 text-sm text-gray-500">
-                        <span className="flex items-center gap-1"><Calendar size={14} /> {eventDay(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
-                        <span className="flex items-center gap-1"><MapPin size={14} /> {event.venue}</span>
-                      </div>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div className="text-center bg-gradient-to-r from-[#FF0080]/10 to-[#8B5CF6]/10 rounded-2xl p-8">
-            <h3 className="font-display text-2xl mb-4">Ready to Experience the Best Latin Event in Amsterdam?</h3>
-            <a href="/events" className="cta-primary inline-flex items-center gap-2">
-              <Ticket className="w-5 h-5" />
-              View All Events
-            </a>
-          </div>
-
-          <div className="mt-12 pt-8 border-t border-gray-100 flex flex-wrap gap-4 justify-center">
-            <a href="/" className="text-gray-600 hover:text-[#FF0080] transition-colors">← Homepage</a>
-            <a href="/latin-event-rotterdam" className="text-gray-600 hover:text-[#FF0080] transition-colors">Latin Event in Rotterdam →</a>
-          </div>
-        </div>
+const CityEvents = ({ heading, events }) =>
+  events.length > 0 && (
+    <>
+      <h2>{heading}</h2>
+      <div className="evs">
+        {events.map((e) => (
+          <a className="evc" key={e.id} href={`/events/${slugOf(e)}`}>
+            {e.image_url && <img src={e.image_url} alt="" loading="lazy" />}
+            <span>
+              <em>{titleOf(e)}</em>
+              <small>{fmtDate.format(new Date(e.date + "T12:00:00"))} · {shortVenue(e.venue)}</small>
+            </span>
+          </a>
+        ))}
       </div>
-    </div>
+    </>
+  );
+
+export const LatinEventAmsterdamPage = ({ events = [] }) => {
+  const amsterdamEvents = events.filter((e) => e.city === "Amsterdam");
+  return (
+    <KargoDocPage events={events} corner={<>Amsterdam · <b>NL</b></>} tex="/kargo/tex-xl.webp">
+      <span className="kick">Latin event in Amsterdam</span>
+      <h1>The best Latin party <i>in Amsterdam</i></h1>
+      <p className="lead">Experience the ultimate Latin event in Amsterdam with Baila Dembow, the Netherlands’ premier reggaeton and dembow party brand.</p>
+
+      <h2>The best Latin party in Amsterdam</h2>
+      <p>Baila Dembow brings the authentic sounds of Latin music to Amsterdam’s most iconic venues. Our events feature the hottest reggaeton hits, pure dembow energy and the vibrant atmosphere of a true Latin party.</p>
+
+      <h2>Why choose Baila Dembow Amsterdam?</h2>
+      <ul>
+        <li><strong>Authentic Latin music</strong> Non-stop reggaeton, dembow and Latin urban beats</li>
+        <li><strong>World-class production</strong> CO2 cannons, confetti, professional lighting and sound</li>
+        <li><strong>Premium venues</strong> IJLAND, Supperclub and other top Amsterdam locations</li>
+        <li><strong>Passionate community</strong> 25,000+ Latin music fans in the Netherlands</li>
+      </ul>
+
+      <CityEvents heading="Upcoming Amsterdam events" events={amsterdamEvents} />
+
+      <div className="ctab">
+        <h2>Ready for the best Latin event in Amsterdam?</h2>
+        <a className="pill" href="/events">View all events<i /></a>
+      </div>
+      <p className="xlink"><a href="/latin-event-rotterdam">Latin event in Rotterdam →</a></p>
+    </KargoDocPage>
   );
 };
 
-export const LatinEventRotterdamPage = ({ events }) => {
-  useEffect(() => {
-    // Head tags are set centrally by <Seo> in App.js
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.href = 'https://bailadembow.com/latin-event-rotterdam';
-  }, []);
-
-  const rotterdamEvents = events?.filter(e => e.city === 'Rotterdam') || [];
-
+export const LatinEventRotterdamPage = ({ events = [] }) => {
+  const rotterdamEvents = events.filter((e) => e.city === "Rotterdam");
   return (
-    <div className="min-h-screen bg-white pt-24">
-      <div className="container-custom py-16">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="font-display text-4xl md:text-6xl mb-6 text-center">
-            <span className="gradient-text">Latin Event in Rotterdam</span>
-          </h1>
-          
-          <p className="text-xl text-gray-600 text-center mb-12 leading-relaxed">
-            Rotterdam's hottest <strong>Latin Event</strong> is here! Join Baila Dembow for 
-            unforgettable <strong>Reggaeton</strong> and <strong>Dembow</strong> nights.
-          </p>
+    <KargoDocPage events={events} corner={<>Rotterdam · <b>NL</b></>} tex="/kargo/tex-club.webp">
+      <span className="kick">Latin event in Rotterdam</span>
+      <h1>Rotterdam’s premier <i>Latin party</i></h1>
+      <p className="lead">Rotterdam’s hottest Latin event is here. Join Baila Dembow for unforgettable reggaeton and dembow nights.</p>
 
-          <div className="prose prose-lg max-w-none mb-12">
-            <h2 className="font-display text-2xl mb-4">Rotterdam's Premier Latin Party</h2>
-            <p className="text-gray-600 mb-6">
-              Baila Dembow has expanded to Rotterdam, bringing the same energy and passion that made us Amsterdam's #1 Latin Event.
-            </p>
-            
-            <h2 className="font-display text-2xl mb-4">What Makes Our Rotterdam Events Special?</h2>
-            <ul className="text-gray-600 space-y-2 mb-6">
-              <li><strong>Pure Latin Energy:</strong> Hours of non-stop Reggaeton and Dembow</li>
-              <li><strong>Top-Tier Production:</strong> Professional sound, lighting, and special effects</li>
-              <li><strong>Club Reverse:</strong> Rotterdam's premier nightlife venue</li>
-              <li><strong>Affordable Tickets:</strong> Latin Party experience from just €10</li>
-            </ul>
+      <h2>Rotterdam’s premier Latin party</h2>
+      <p>Baila Dembow has expanded to Rotterdam, bringing the same energy and passion that made us Amsterdam’s #1 Latin event.</p>
 
-            {/* Wording approved by Hari (Developer Brief, Oct 2026, section D) */}
-            <p className="text-gray-600 mb-6">
-              Our Rotterdam nights bring the full Baila Dembow sound to the city: reggaeton, dembow, salsa, bachata and Latin Caribbean hits from the first song to the last. When no Rotterdam date is on sale, the next one is announced first in our WhatsApp community and on Instagram at @baila.dembow. In the meantime, check the events page for upcoming parties in Amsterdam and Leiden.
-            </p>
-          </div>
+      <h2>What makes our Rotterdam events special?</h2>
+      <ul>
+        <li><strong>Pure Latin energy</strong> Hours of non-stop reggaeton and dembow</li>
+        <li><strong>Top-tier production</strong> Professional sound, lighting and special effects</li>
+        <li><strong>Club Reverse and Maassilo</strong> Rotterdam’s premier nightlife venues</li>
+        <li><strong>Affordable tickets</strong> Latin party experience from just €10</li>
+      </ul>
+      {/* Wording approved by Hari (Developer Brief, Oct 2026, section D) */}
+      <p>Our Rotterdam nights bring the full Baila Dembow sound to the city: reggaeton, dembow, salsa, bachata and Latin Caribbean hits from the first song to the last. When no Rotterdam date is on sale, the next one is announced first in our WhatsApp community and on Instagram at @baila.dembow. In the meantime, check the events page for upcoming parties in Amsterdam and Leiden.</p>
 
-          {rotterdamEvents.length > 0 && (
-            <div className="mb-12">
-              <h3 className="font-display text-xl mb-6 text-center">Upcoming Rotterdam Events</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {rotterdamEvents.map((event) => (
-                  <a key={event.id} href={`/events/${generateEventSlug(event)}`} className="event-card block hover:shadow-lg transition-shadow">
-                    <div className="relative h-48 overflow-hidden">
-                      <img src={event.image_url} alt={event.title} className="w-full h-full object-cover" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    </div>
-                    <div className="p-5">
-                      <h4 className="font-display text-lg mb-2">{event.title}</h4>
-                      <div className="flex items-center gap-4 text-sm text-gray-500">
-                        <span className="flex items-center gap-1"><Calendar size={14} /> {eventDay(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
-                        <span className="flex items-center gap-1"><MapPin size={14} /> {event.venue}</span>
-                      </div>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
+      <CityEvents heading="Upcoming Rotterdam events" events={rotterdamEvents} />
 
-          <div className="text-center bg-gradient-to-r from-[#FF0080]/10 to-[#8B5CF6]/10 rounded-2xl p-8">
-            <h3 className="font-display text-2xl mb-4">Experience the Best Latin Event in Rotterdam</h3>
-            <a href="/events" className="cta-primary inline-flex items-center gap-2">
-              <Ticket className="w-5 h-5" />
-              Get Tickets Now
-            </a>
-          </div>
-
-          <div className="mt-12 pt-8 border-t border-gray-100 flex flex-wrap gap-4 justify-center">
-            <a href="/" className="text-gray-600 hover:text-[#FF0080] transition-colors">← Homepage</a>
-            <a href="/latin-event-amsterdam" className="text-gray-600 hover:text-[#FF0080] transition-colors">Latin Event in Amsterdam →</a>
-          </div>
-        </div>
+      <div className="ctab">
+        <h2>Experience the best Latin event in Rotterdam</h2>
+        <a className="pill" href="/events">Get tickets<i /></a>
       </div>
-    </div>
+      <p className="xlink"><a href="/latin-event-amsterdam">Latin event in Amsterdam →</a></p>
+    </KargoDocPage>
   );
 };

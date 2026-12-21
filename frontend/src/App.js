@@ -310,8 +310,9 @@ function App() {
   const isKargoEvents = effectivePath === "/events";
   const isKargoArchive = effectivePath === "/archive";
   const isKargoContact = effectivePath === "/contact";
-  // Dark "doc" scroll pages (About, Press, Privacy, Terms) share one layout.
-  const isKargoDoc = effectivePath === "/about" || effectivePath === "/press" || effectivePath === "/privacy" || effectivePath === "/terms";
+  // Dark "doc" scroll pages (About, Press, Privacy, Terms, city SEO pages)
+  // share one layout.
+  const isKargoDoc = effectivePath === "/about" || effectivePath === "/press" || effectivePath === "/privacy" || effectivePath === "/terms" || effectivePath === "/latin-event-amsterdam" || effectivePath === "/latin-event-rotterdam";
   // A single-event detail page (/events/<slug>) that isn't one of the bespoke
   // standalone landing pages (Kingsday, Padel) — these get the dark kargo layout.
   const isKargoEventDetail = isEventPage && !!eventSlug && !isKingsdayPage && !isPadelPage;
