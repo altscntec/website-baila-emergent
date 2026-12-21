@@ -20,6 +20,8 @@ import { Seo } from "./components/common/Seo";
 import { HomePage } from "./components/pages/HomePage";
 import { ExperiencesPage } from "./components/pages/ExperiencesPage";
 import { EventsPageKargo } from "./components/pages/EventsPageKargo";
+import { ArchivePageKargo } from "./components/pages/ArchivePageKargo";
+import { ContactPageKargo } from "./components/pages/ContactPageKargo";
 import { PressPage } from "./components/pages/PressPage";
 import { AboutUsPage } from "./components/pages/AboutUsPage";
 import { SingleEventPageKargo } from "./components/pages/SingleEventPageKargo";
@@ -137,6 +139,18 @@ const routeSeo = (path, event) => {
       title: "Upcoming Latin Events & Parties | Baila Dembow",
       description:
         "All upcoming Baila Dembow events in the Netherlands: reggaeton and dembow nights in Amsterdam, Groningen and beyond. Dates, venues and tickets.",
+      ...sharedCard(),
+    },
+    "/archive": {
+      title: "Archive — Photos & Aftermovies | Baila Dembow",
+      description:
+        "Past Baila Dembow nights: photo albums and aftermovies from IJLAND, Club Reverse, Supperclub and more.",
+      ...sharedCard(),
+    },
+    "/contact": {
+      title: "Contact & FAQ | Baila Dembow",
+      description:
+        "Bookings, collaborations and press for Baila Dembow, plus answers to the most asked questions about our parties.",
       ...sharedCard(),
     },
     "/halloween": {
@@ -294,11 +308,13 @@ function App() {
   const isKargoHome = effectivePath === "/" || effectivePath === "";
   const isKargoExp = effectivePath === "/experiences";
   const isKargoEvents = effectivePath === "/events";
+  const isKargoArchive = effectivePath === "/archive";
+  const isKargoContact = effectivePath === "/contact";
   // A single-event detail page (/events/<slug>) that isn't one of the bespoke
   // standalone landing pages (Kingsday, Padel) — these get the dark kargo layout.
   const isKargoEventDetail = isEventPage && !!eventSlug && !isKingsdayPage && !isPadelPage;
-  const isKargo = isKargoHome || isKargoExp || isKargoEvents || isKargoEventDetail;
-  const kargoPage = isKargoHome ? "home" : isKargoExp ? "exp" : isKargoEvents ? "events" : isKargoEventDetail ? "event" : null;
+  const isKargo = isKargoHome || isKargoExp || isKargoEvents || isKargoArchive || isKargoContact || isKargoEventDetail;
+  const kargoPage = isKargoHome ? "home" : isKargoExp ? "exp" : isKargoEvents ? "events" : isKargoArchive ? "archive" : isKargoContact ? "contact" : isKargoEventDetail ? "event" : null;
 
   const currentEvent = isEventPage && !isStandalonePage && eventSlug ? getEventBySlug(eventSlug, events) : null;
   const seoMeta = routeSeo(effectivePath, currentEvent);
@@ -330,7 +346,7 @@ function App() {
   // Theme the document for kargo-redesign pages (scopes src/styles/kargo.css).
   useEffect(() => {
     const body = document.body;
-    const KARGO_PAGES = ["home", "exp", "events", "event"];
+    const KARGO_PAGES = ["home", "exp", "events", "archive", "contact", "event"];
     if (kargoPage) {
       body.classList.add("kargo");
       body.dataset.page = kargoPage;
@@ -423,6 +439,10 @@ function App() {
           <SingleEventPageKargo eventSlug={eventSlug} events={events} />
         ) : effectivePath === "/events" ? (
           <EventsPageKargo events={events} />
+        ) : effectivePath === "/archive" ? (
+          <ArchivePageKargo events={events} />
+        ) : effectivePath === "/contact" ? (
+          <ContactPageKargo events={events} />
         ) : effectivePath === "/about" ? (
           <AboutUsPage />
         ) : (

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { eventUrgency } from "../../utils/helpers";
+import { KargoTickets } from "./KargoTickets";
 import "../../styles/kargo.css";
 
 // Events agenda (Kargo v2). A draggable / auto-scrolling 3D rail of the real
@@ -32,7 +33,6 @@ const displayName = (e) => DISPLAY[e.id] || { pre: (e.title || "").split("//")[0
 
 export const EventsPageKargo = ({ events = [] }) => {
   const rootRef = useRef(null);
-  const [tixOpen, setTixOpen] = useState(false);
   const [filter, setFilter] = useState(""); // "" = all, else xl | club | summer
   // Date-based ticket urgency is client-only (null until mount) so the
   // prerendered HTML never bakes a stale "In N days" countdown.
@@ -59,15 +59,6 @@ export const EventsPageKargo = ({ events = [] }) => {
     const id = setInterval(tick, 15000);
     return () => clearInterval(id);
   }, []);
-
-  // ----- body.tix-open while the overlay is up, + Escape to close -----
-  useEffect(() => {
-    if (!tixOpen) return;
-    document.body.classList.add("tix-open");
-    const onKey = (e) => { if (e.key === "Escape") setTixOpen(false); };
-    window.addEventListener("keydown", onKey);
-    return () => { document.body.classList.remove("tix-open"); window.removeEventListener("keydown", onKey); };
-  }, [tixOpen]);
 
   // ----- the rail: drag / wheel / idle drift, seamless loop, 3D curve -----
   useEffect(() => {
@@ -215,8 +206,8 @@ export const EventsPageKargo = ({ events = [] }) => {
 
   return (
     <div ref={rootRef}>
-      {/* tickets pill -> opens the glass overlay */}
-      <button className="tix" id="tix" type="button" onClick={() => setTixOpen(true)}><b />Tickets<i /></button>
+      {/* tickets pill + liquid-glass overlay (shared) */}
+      <KargoTickets events={events} />
 
       {/* mid-height nav (Upcoming events active) */}
       <nav className="nav">
@@ -254,42 +245,6 @@ export const EventsPageKargo = ({ events = [] }) => {
         <a href="/about">About</a><a href="/press">Press</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
       </nav>
       <a className="owner" href="https://housedecoded.com" target="_blank" rel="noopener">Owned by <b>House Decoded</b></a>
-
-      {/* liquid-glass tickets overlay */}
-      <div
-        className={`tixo${tixOpen ? " open" : ""}`}
-        id="tixo"
-        onClick={(e) => { if (e.target === e.currentTarget) setTixOpen(false); }}
-      >
-        <div className="glass" role="dialog" aria-label="Tickets">
-          <button className="x" type="button" aria-label="Close" onClick={() => setTixOpen(false)}>×</button>
-          <div className="hd"><h2>Upcoming <i>events</i></h2><span>{list.length} nights · NL</span></div>
-          <div className="cols"><span>Poster</span><span>Location</span><span>Days left</span><span style={{ textAlign: "right" }}>Tickets</span></div>
-          {list.map((e) => {
-            const nm = displayName(e);
-            return (
-              <div className="row" key={e.id}>
-                {e.image_url ? <img className="po" src={e.image_url} alt="" loading="lazy" /> : <span className="po" />}
-                <div className="loc">
-                  <em>{nm.pre}{nm.em}</em>
-                  <span>{e.city} · {shortVenue(e.venue)}</span>
-                  <small>{fmtDate.format(new Date(e.date + "T12:00:00"))} · {e.time}</small>
-                </div>
-                <div className="days">
-                  {e.dl === 0 ? <b>Tonight</b> : e.dl === 1 ? <><b>1</b><span>day left</span></> : <><b>{e.dl}</b><span>days left</span></>}
-                </div>
-                {e.sold_out ? (
-                  <span className="buy soon">Sold out</span>
-                ) : e.ticket_url ? (
-                  <a className="buy" href={e.ticket_url} target="_blank" rel="noopener">Buy now<i /></a>
-                ) : (
-                  <span className="buy soon">Tickets soon</span>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </div>
     </div>
   );
 };
