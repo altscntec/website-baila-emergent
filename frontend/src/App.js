@@ -19,9 +19,9 @@ import { Seo } from "./components/common/Seo";
 // Pages
 import { HomePage } from "./components/pages/HomePage";
 import { ExperiencesPage } from "./components/pages/ExperiencesPage";
+import { EventsPageKargo } from "./components/pages/EventsPageKargo";
 import { PressPage } from "./components/pages/PressPage";
 import { AboutUsPage } from "./components/pages/AboutUsPage";
-import { EventsPage } from "./components/pages/EventsPage";
 import { SingleEventPage } from "./components/pages/SingleEventPage";
 import { LatinEventAmsterdamPage, LatinEventRotterdamPage } from "./components/pages/SEOPages";
 import { KingsdayWeekenderPage } from "./components/pages/KingsdayWeekenderPage";
@@ -293,8 +293,9 @@ function App() {
   // FloatingCTA + grain and theme the body via `.kargo` + a `data-page` key.
   const isKargoHome = effectivePath === "/" || effectivePath === "";
   const isKargoExp = effectivePath === "/experiences";
-  const isKargo = isKargoHome || isKargoExp;
-  const kargoPage = isKargoHome ? "home" : isKargoExp ? "exp" : null;
+  const isKargoEvents = effectivePath === "/events";
+  const isKargo = isKargoHome || isKargoExp || isKargoEvents;
+  const kargoPage = isKargoHome ? "home" : isKargoExp ? "exp" : isKargoEvents ? "events" : null;
 
   const currentEvent = isEventPage && !isStandalonePage && eventSlug ? getEventBySlug(eventSlug, events) : null;
   const seoMeta = routeSeo(effectivePath, currentEvent);
@@ -326,7 +327,7 @@ function App() {
   // Theme the document for kargo-redesign pages (scopes src/styles/kargo.css).
   useEffect(() => {
     const body = document.body;
-    const KARGO_PAGES = ["home", "exp"];
+    const KARGO_PAGES = ["home", "exp", "events"];
     if (kargoPage) {
       body.classList.add("kargo");
       body.dataset.page = kargoPage;
@@ -418,7 +419,7 @@ function App() {
         ) : isEventPage && eventSlug ? (
           <SingleEventPage eventSlug={eventSlug} events={events} />
         ) : effectivePath === "/events" ? (
-          <EventsPage events={events} />
+          <EventsPageKargo events={events} />
         ) : effectivePath === "/about" ? (
           <AboutUsPage />
         ) : (

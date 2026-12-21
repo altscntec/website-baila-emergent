@@ -92,6 +92,7 @@ export const ALL_EVENTS = [
   {
     id: "ijland-nye-dec31-2026",
     customSlug: "nye-amsterdam-31-december-2026",
+    category: "xl", // kargo agenda filter + texture: xl | club | summer
     city: "Amsterdam",
     venue: "IJLAND, TT Vasumweg 171, Amsterdam Noord",
     date: "2026-12-31",
@@ -112,6 +113,7 @@ export const ALL_EVENTS = [
   {
     id: "rotterdam-reverse-nye-dec31-2026",
     customSlug: "rotterdam-nye-31-december-2026",
+    category: "club",
     city: "Rotterdam",
     venue: "Club Reverse, Rotterdam",
     date: "2026-12-31",
@@ -129,6 +131,7 @@ export const ALL_EVENTS = [
   {
     id: "denhaag-westwood-jan16-2027",
     customSlug: "den-haag-16-january-2027",
+    category: "club",
     city: "Den Haag",
     venue: "Westwood, Laan van Poot 7, Den Haag",
     date: "2027-01-16",
@@ -146,6 +149,7 @@ export const ALL_EVENTS = [
   {
     id: "amsterdam-supperclub-jan30-2027",
     customSlug: "amsterdam-30-january-2027",
+    category: "club",
     city: "Amsterdam",
     venue: "Supperclub, Singel 460, Amsterdam",
     date: "2027-01-30",
@@ -163,6 +167,7 @@ export const ALL_EVENTS = [
   {
     id: "rotterdam-maassilo-feb6-2027",
     customSlug: "rotterdam-6-february-2027",
+    category: "xl",
     city: "Rotterdam",
     venue: "Maassilo, Maashaven Zuidzijde 1-2, Rotterdam",
     date: "2027-02-06",

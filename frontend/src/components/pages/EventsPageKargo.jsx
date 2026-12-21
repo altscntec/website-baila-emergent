@@ -1,0 +1,283 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import "../../styles/kargo.css";
+
+// Events agenda (Kargo v2). A draggable / auto-scrolling 3D rail of the real
+// upcoming EVENTS (same data the rest of the site uses), category filters, and
+// the liquid-glass "Tickets" overlay the nav pill opens. All ticket links go
+// straight to the event's real Weeztix checkout.
+
+const CAT_LABEL = { xl: "XL", club: "Club", summer: "Summer" };
+
+// Presentation-only stylised card titles (plain data stays the source of truth
+// for dates / links / posters). `em` is set in italic serif. New events fall
+// back to the real title with its "// CITY" suffix dropped.
+const DISPLAY = {
+  "ijland-nye-dec31-2026": { pre: "Indoor Fest ", em: "NYE" },
+  "rotterdam-reverse-nye-dec31-2026": { pre: "NYE ", em: "2027" },
+  "denhaag-westwood-jan16-2027": { pre: "Westwood ", em: "Den Haag" },
+  "amsterdam-supperclub-jan30-2027": { pre: "Supper", em: "club" },
+  "rotterdam-maassilo-feb6-2027": { pre: "Año nuevo, ", em: "casa nueva" },
+};
+
+const fmtDate = new Intl.DateTimeFormat("en-GB", {
+  weekday: "short", day: "numeric", month: "short", year: "numeric",
+});
+
+const startOfToday = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+const daysLeft = (dateStr) => Math.round((new Date(dateStr + "T00:00:00") - startOfToday()) / 864e5);
+const shortVenue = (venue) => (venue || "").split(",")[0].trim();
+const slugOf = (e) => e.customSlug || e.id;
+const displayName = (e) => DISPLAY[e.id] || { pre: (e.title || "").split("//")[0].trim(), em: "" };
+
+export const EventsPageKargo = ({ events = [] }) => {
+  const rootRef = useRef(null);
+  const [tixOpen, setTixOpen] = useState(false);
+  const [filter, setFilter] = useState(""); // "" = all, else xl | club | summer
+
+  // Only upcoming nights (today onward), soonest first.
+  const list = useMemo(
+    () =>
+      events
+        .map((e) => ({ ...e, dl: daysLeft(e.date) }))
+        .filter((e) => e.dl >= 0)
+        .sort((a, b) => a.dl - b.dl),
+    [events]
+  );
+
+  // ----- clock -----
+  useEffect(() => {
+    const clock = rootRef.current?.querySelector("#clock");
+    if (!clock) return;
+    const fmt = new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit", hour12: true, timeZone: "Europe/Amsterdam" });
+    const tick = () => { clock.textContent = fmt.format(new Date()); };
+    tick();
+    const id = setInterval(tick, 15000);
+    return () => clearInterval(id);
+  }, []);
+
+  // ----- body.tix-open while the overlay is up, + Escape to close -----
+  useEffect(() => {
+    if (!tixOpen) return;
+    document.body.classList.add("tix-open");
+    const onKey = (e) => { if (e.key === "Escape") setTixOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.classList.remove("tix-open"); window.removeEventListener("keydown", onKey); };
+  }, [tixOpen]);
+
+  // ----- the rail: drag / wheel / idle drift, seamless loop, 3D curve -----
+  useEffect(() => {
+    const root = rootRef.current;
+    const wrap = root?.querySelector("#events");
+    const rail = root?.querySelector("#rail");
+    const hint = root?.querySelector("#hint");
+    if (!wrap || !rail || list.length === 0) return;
+
+    const n = list.length;
+    const children = () => [...rail.children];
+    const orig = children().slice(0, n); // first set; the next two are the loop clones
+    let x = 0, vx = 0, drag = false, sx = 0, lx = 0, loopW = 0, raf = 0;
+
+    const measure = () => {
+      const first = orig[0], last = orig[n - 1];
+      if (first && last) loopW = last.offsetLeft + last.offsetWidth + 16 - first.offsetLeft;
+    };
+    measure();
+    window.addEventListener("resize", measure);
+
+    const curve = () => {
+      if (window.innerWidth <= 760) { children().forEach((c) => { c.style.transform = ""; c.style.zIndex = ""; }); return; }
+      const mid = window.innerWidth / 2;
+      children().forEach((c) => {
+        const r = c.getBoundingClientRect();
+        const d = (r.left + r.width / 2 - mid) / window.innerWidth;
+        const ry = Math.max(-28, Math.min(28, -d * 34));
+        const tz = -Math.abs(d) * 220;
+        c.style.transform = `rotateY(${ry.toFixed(2)}deg) translateZ(${tz.toFixed(1)}px)`;
+        c.style.zIndex = String(100 - Math.round(Math.abs(d) * 100));
+      });
+    };
+    const render = () => {
+      if (x > 0) x -= loopW;
+      if (x < -loopW) x += loopW;
+      rail.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+      curve();
+    };
+
+    const onDown = (e) => {
+      if (e.button && e.button !== 0) return;
+      if (e.target.closest(".nav,.filters,.tix,.owner")) return;
+      drag = true; sx = e.clientX; lx = e.clientX; vx = 0; rail.classList.add("drag");
+    };
+    const onMove = (e) => { if (!drag) return; const dx = e.clientX - lx; lx = e.clientX; x += dx; vx = dx; render(); };
+    const onUp = (e) => {
+      if (!drag) return;
+      drag = false; rail.classList.remove("drag");
+      if (Math.abs(e.clientX - sx) > 6) { rail.dataset.moved = "1"; setTimeout(() => delete rail.dataset.moved, 80); }
+    };
+    const onDragStart = (e) => e.preventDefault();
+    const onClickCapture = (e) => { if (rail.dataset.moved) { e.preventDefault(); e.stopPropagation(); } };
+    const onWheel = (e) => {
+      x -= (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 1.1;
+      vx = 0; render();
+      if (hint) hint.classList.add("hide");
+    };
+
+    wrap.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    rail.addEventListener("dragstart", onDragStart);
+    rail.addEventListener("click", onClickCapture, true);
+    window.addEventListener("wheel", onWheel, { passive: true });
+
+    const loop = () => {
+      if (!drag) {
+        if (Math.abs(vx) > 0.05) { x += vx; vx *= 0.94; render(); }
+        else { x -= 0.35; render(); }
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    const hintT = setTimeout(() => hint && hint.classList.add("hide"), 4000);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(hintT);
+      window.removeEventListener("resize", measure);
+      wrap.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+      rail.removeEventListener("dragstart", onDragStart);
+      rail.removeEventListener("click", onClickCapture, true);
+      window.removeEventListener("wheel", onWheel);
+    };
+  }, [list]);
+
+  // Open a Weeztix checkout (unless a drag just happened).
+  const buy = (url) => (e) => {
+    e.preventDefault(); e.stopPropagation();
+    if (rootRef.current?.querySelector("#rail")?.dataset.moved) return;
+    window.open(url, "_blank", "noopener");
+  };
+
+  // One agenda card (rendered three times for the seamless loop). A plain render
+  // function (not a nested component) so the card DOM stays stable across
+  // re-renders and the rail's measured nodes / transforms don't get torn down.
+  const renderCard = (e, i, pass) => {
+    const cat = e.category || "club";
+    const nm = displayName(e);
+    const soldOut = e.sold_out;
+    const on = !filter || cat === filter;
+    return (
+      <a
+        key={`${pass}-${e.id}`}
+        className={`card ev soon${on ? " on" : ""}`}
+        data-cat={cat}
+        href={`/events/${slugOf(e)}`}
+        aria-disabled={soldOut || !e.ticket_url ? "true" : undefined}
+      >
+        <div className="ph">
+          <img src={`/kargo/tex-${cat}.webp`} alt="" />
+          {e.image_url && <img className="poster" src={e.image_url} onError={(ev) => ev.currentTarget.remove()} alt="" />}
+        </div>
+        <span className="idx">{String(i + 1).padStart(2, "0")}</span>
+        <span className="cat">{CAT_LABEL[cat] || "Club"} · {e.city}</span>
+        <div className="info">
+          <span className="date">{fmtDate.format(new Date(e.date + "T12:00:00"))}</span>
+          <h2 className="ttl">{nm.pre}{nm.em && <i>{nm.em}</i>}</h2>
+          <span className="venue">{shortVenue(e.venue)} · {e.time}</span>
+          {soldOut ? (
+            <span className="cta off">Sold out<i /></span>
+          ) : e.ticket_url ? (
+            <span className="cta" data-href={e.ticket_url} onClick={buy(e.ticket_url)}>Tickets<i /></span>
+          ) : (
+            <span className="cta off">Tickets soon<i /></span>
+          )}
+        </div>
+      </a>
+    );
+  };
+
+  return (
+    <div ref={rootRef}>
+      {/* tickets pill -> opens the glass overlay */}
+      <button className="tix" id="tix" type="button" onClick={() => setTixOpen(true)}><b />Tickets<i /></button>
+
+      {/* mid-height nav (Upcoming events active) */}
+      <nav className="nav">
+        <a className="n1" href="/archive">Archive<small id="clock">--:-- --</small></a>
+        <a className="n2 active" href="/events" aria-current="page">Upcoming events</a>
+        <div className="brand">
+          <a className="logo" href="/" aria-label="Baila Dembow">
+            <img src="/kargo/logo-white.png" alt="Baila Dembow" />
+            <span className="sh" aria-hidden="true" />
+          </a>
+          <div className="gw"><span>Reggaeton</span><i /><span>Dembow</span><i /><span>Latin hits</span></div>
+        </div>
+        <a className="n4" href="/experiences">Experiences</a>
+        <a className="n5" href="/contact">Contact<small>Perreo para el mundo</small></a>
+      </nav>
+
+      <main className="events rail-wrap" id="events" data-cat={filter || undefined}>
+        <div className="rail" id="rail">
+          {/* original + two clone passes = seamless infinite loop */}
+          {[0, 1, 2].map((pass) => list.map((e, i) => renderCard(e, i, pass)))}
+        </div>
+      </main>
+
+      <div className="filters" id="filters">
+        <button className={`all${filter === "" ? " active" : ""}`} type="button" onClick={() => setFilter("")}><i />All</button>
+        <button className={`xl${filter === "xl" ? " active" : ""}`} type="button" onClick={() => setFilter("xl")}><i />XL events</button>
+        <button className={`club${filter === "club" ? " active" : ""}`} type="button" onClick={() => setFilter("club")}><i />Club</button>
+        <button className={`summer${filter === "summer" ? " active" : ""}`} type="button" onClick={() => setFilter("summer")}><i />Summer</button>
+      </div>
+
+      <div className="corner">Upcoming · 2026 – 2027</div>
+      <div className="hint" id="hint">Drag · scroll</div>
+
+      <nav className="legal">
+        <a href="/about">About</a><a href="/press">Press</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+      </nav>
+      <a className="owner" href="https://housedecoded.com" target="_blank" rel="noopener">Owned by <b>House Decoded</b></a>
+
+      {/* liquid-glass tickets overlay */}
+      <div
+        className={`tixo${tixOpen ? " open" : ""}`}
+        id="tixo"
+        onClick={(e) => { if (e.target === e.currentTarget) setTixOpen(false); }}
+      >
+        <div className="glass" role="dialog" aria-label="Tickets">
+          <button className="x" type="button" aria-label="Close" onClick={() => setTixOpen(false)}>×</button>
+          <div className="hd"><h2>Upcoming <i>events</i></h2><span>{list.length} nights · NL</span></div>
+          <div className="cols"><span>Poster</span><span>Location</span><span>Days left</span><span style={{ textAlign: "right" }}>Tickets</span></div>
+          {list.map((e) => {
+            const nm = displayName(e);
+            return (
+              <div className="row" key={e.id}>
+                {e.image_url ? <img className="po" src={e.image_url} alt="" loading="lazy" /> : <span className="po" />}
+                <div className="loc">
+                  <em>{nm.pre}{nm.em}</em>
+                  <span>{e.city} · {shortVenue(e.venue)}</span>
+                  <small>{fmtDate.format(new Date(e.date + "T12:00:00"))} · {e.time}</small>
+                </div>
+                <div className="days">
+                  {e.dl === 0 ? <b>Tonight</b> : e.dl === 1 ? <><b>1</b><span>day left</span></> : <><b>{e.dl}</b><span>days left</span></>}
+                </div>
+                {e.sold_out ? (
+                  <span className="buy soon">Sold out</span>
+                ) : e.ticket_url ? (
+                  <a className="buy" href={e.ticket_url} target="_blank" rel="noopener">Buy now<i /></a>
+                ) : (
+                  <span className="buy soon">Tickets soon</span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default EventsPageKargo;
