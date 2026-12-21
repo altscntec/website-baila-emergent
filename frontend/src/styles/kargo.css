@@ -23,3 +23,30 @@ body.kargo *{box-sizing:border-box;margin:0;padding:0}body.kargo{--bg:#070607;--
 @media (max-width:760px){
   body.kargo[data-page="home"] .nav{padding:0 0 env(safe-area-inset-bottom)}
 }
+
+/* v2: agenda-card ticket-urgency label (computed from the shared eventUrgency
+   rule). Top-left glass pill; the category line drops below it when present.
+   TONIGHT / Tomorrow / This <Day> get the hot red treatment; "In N days" stays
+   neutral. The card's Tickets CTA copy is swapped in JS, not here. */
+body.kargo .card.ev .uflag{
+  position:absolute;top:18px;left:20px;z-index:5;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 12px;border-radius:999px;
+  font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#fff;
+  border:1px solid rgba(255,255,255,.4);background:rgba(16,12,20,.55);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  text-shadow:0 2px 20px rgba(0,0,0,.6)}
+body.kargo .card.ev .uflag.hot{
+  border-color:rgba(226,64,60,.75);
+  background:linear-gradient(135deg,rgba(226,64,60,.42),rgba(226,64,60,.14));
+  box-shadow:0 0 24px rgba(226,64,60,.32)}
+body.kargo .card.ev .uflag.hot b{
+  width:6px;height:6px;border-radius:50%;background:#ff5a54;
+  box-shadow:0 0 10px #ff5a54;animation:uflagpulse 1.4s ease-in-out infinite}
+@keyframes uflagpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.6)}}
+body.kargo .card.ev.has-flag .cat{top:56px}
+@media (max-width:760px){
+  body.kargo .card.ev .uflag{top:14px;left:16px}
+  body.kargo .card.ev.has-flag .cat{top:50px}
+}
+@media (prefers-reduced-motion:reduce){body.kargo .card.ev .uflag.hot b{animation:none}}

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { eventUrgency } from "../../utils/helpers";
 import "../../styles/kargo.css";
 
 // Events agenda (Kargo v2). A draggable / auto-scrolling 3D rail of the real
@@ -33,6 +34,10 @@ export const EventsPageKargo = ({ events = [] }) => {
   const rootRef = useRef(null);
   const [tixOpen, setTixOpen] = useState(false);
   const [filter, setFilter] = useState(""); // "" = all, else xl | club | summer
+  // Date-based ticket urgency is client-only (null until mount) so the
+  // prerendered HTML never bakes a stale "In N days" countdown.
+  const [now, setNow] = useState(null);
+  useEffect(() => { setNow(new Date()); }, []);
 
   // Only upcoming nights (today onward), soonest first.
   const list = useMemo(
@@ -167,12 +172,20 @@ export const EventsPageKargo = ({ events = [] }) => {
   const renderCard = (e, i, pass) => {
     const cat = e.category || "club";
     const nm = displayName(e);
-    const soldOut = e.sold_out;
     const on = !filter || cat === filter;
+
+    // Standardised ticket urgency (shared helper). Client-only via `now`.
+    const urg = now ? eventUrgency(e, now) : null;
+    const soldOut = e.sold_out || urg?.soldOut;
+    const flag = urg ? urg.corner || urg.countdown : null; // "TONIGHT" | "Tomorrow" | "This Friday" | "In N days"
+    const tonight = urg?.corner === "TONIGHT";
+    // Keep the kargo-minimal "Tickets" label unless urgency bumps the CTA.
+    const ctaText = urg && urg.cta !== "Get Tickets" && urg.cta !== "Sold Out" ? urg.cta : "Tickets";
+
     return (
       <a
         key={`${pass}-${e.id}`}
-        className={`card ev soon${on ? " on" : ""}`}
+        className={`card ev soon${on ? " on" : ""}${flag ? " has-flag" : ""}`}
         data-cat={cat}
         href={`/events/${slugOf(e)}`}
         aria-disabled={soldOut || !e.ticket_url ? "true" : undefined}
@@ -181,6 +194,7 @@ export const EventsPageKargo = ({ events = [] }) => {
           <img src={`/kargo/tex-${cat}.webp`} alt="" />
           {e.image_url && <img className="poster" src={e.image_url} onError={(ev) => ev.currentTarget.remove()} alt="" />}
         </div>
+        {flag && !soldOut && <span className={`uflag${tonight ? " hot" : ""}`}>{tonight && <b />}{flag}</span>}
         <span className="idx">{String(i + 1).padStart(2, "0")}</span>
         <span className="cat">{CAT_LABEL[cat] || "Club"} · {e.city}</span>
         <div className="info">
@@ -190,7 +204,7 @@ export const EventsPageKargo = ({ events = [] }) => {
           {soldOut ? (
             <span className="cta off">Sold out<i /></span>
           ) : e.ticket_url ? (
-            <span className="cta" data-href={e.ticket_url} onClick={buy(e.ticket_url)}>Tickets<i /></span>
+            <span className="cta" data-href={e.ticket_url} onClick={buy(e.ticket_url)}>{ctaText}<i /></span>
           ) : (
             <span className="cta off">Tickets soon<i /></span>
           )}
