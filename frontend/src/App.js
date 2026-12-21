@@ -281,6 +281,11 @@ function App() {
   const isLinksRoute = effectivePath === "/links";
   const isStandalonePage = isKingsdayPage || isPadelPage || isQuizRoute || isH27Route || isMomentsRoute || isLinksRoute;
 
+  // Kargo redesign (v2): the home page is a self-contained dark experience that
+  // brings its own chrome (nav / tickets / footer). It suppresses the legacy
+  // global Navigation + FloatingCTA + grain and themes the body via `.kargo`.
+  const isKargoHome = effectivePath === "/" || effectivePath === "";
+
   const currentEvent = isEventPage && !isStandalonePage && eventSlug ? getEventBySlug(eventSlug, events) : null;
   const seoMeta = routeSeo(effectivePath, currentEvent);
 
@@ -307,6 +312,19 @@ function App() {
     isFirstRender.current = false;
     if (floatingCtaEvent) trackViewContent(floatingCtaEvent);
   }, [effectivePath]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Theme the document for kargo-redesign pages (scopes src/styles/kargo.css).
+  useEffect(() => {
+    const body = document.body;
+    if (isKargoHome) {
+      body.classList.add("kargo");
+      body.dataset.page = "home";
+    } else {
+      body.classList.remove("kargo");
+      if (body.dataset.page === "home") delete body.dataset.page;
+    }
+    return () => { body.classList.remove("kargo"); };
+  }, [isKargoHome]);
 
   return (
     <CookieConsentProvider>
@@ -343,8 +361,8 @@ function App() {
           path="/halloween/2027"
         />
       )}
-      <div className="grain-overlay" />
-      {!isStandalonePage && <Navigation currentPath={effectivePath} />}
+      {!isKargoHome && <div className="grain-overlay" />}
+      {!isStandalonePage && !isKargoHome && <Navigation currentPath={effectivePath} />}
       <main>
         {isLinksRoute ? (
           <LinksPage />
@@ -394,7 +412,7 @@ function App() {
           <HomePage events={events} />
         )}
       </main>
-      {!isStandalonePage && (
+      {!isStandalonePage && !isKargoHome && (
         <FloatingCTA
           ticketUrl={halloweenSignupCta ? "/halloween/2027" : floatingCtaEvent?.ticket_url}
           eventName={halloweenSignupCta ? "Halloween 2027 signup" : floatingCtaEvent?.title}
