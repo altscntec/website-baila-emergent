@@ -18,6 +18,7 @@ import { Seo } from "./components/common/Seo";
 
 // Pages
 import { HomePage } from "./components/pages/HomePage";
+import { ExperiencesPage } from "./components/pages/ExperiencesPage";
 import { PressPage } from "./components/pages/PressPage";
 import { AboutUsPage } from "./components/pages/AboutUsPage";
 import { EventsPage } from "./components/pages/EventsPage";
@@ -190,6 +191,12 @@ const routeSeo = (path, event) => {
       description:
         "La Casita: the full-scale house that turns any venue into a Latin American street party, with archways, straw hats and the iconic Baila Dembow neon.",
     },
+    "/experiences": {
+      title: "Experiences — Latin Halloween, La Casita, Live Tribute | Baila Dembow",
+      description:
+        "The signature Baila Dembow experiences: The Latin Halloween, La Casita and the Live Tribute Shows. Reggaeton, dembow and Latin hits in the Netherlands.",
+      ...sharedCard(),
+    },
   };
   if (seo[path]) return { path, ...seo[path] };
   if (event) {
@@ -281,10 +288,13 @@ function App() {
   const isLinksRoute = effectivePath === "/links";
   const isStandalonePage = isKingsdayPage || isPadelPage || isQuizRoute || isH27Route || isMomentsRoute || isLinksRoute;
 
-  // Kargo redesign (v2): the home page is a self-contained dark experience that
-  // brings its own chrome (nav / tickets / footer). It suppresses the legacy
-  // global Navigation + FloatingCTA + grain and themes the body via `.kargo`.
+  // Kargo redesign (v2): self-contained dark pages that bring their own chrome
+  // (nav / tickets / footer). They suppress the legacy global Navigation +
+  // FloatingCTA + grain and theme the body via `.kargo` + a `data-page` key.
   const isKargoHome = effectivePath === "/" || effectivePath === "";
+  const isKargoExp = effectivePath === "/experiences";
+  const isKargo = isKargoHome || isKargoExp;
+  const kargoPage = isKargoHome ? "home" : isKargoExp ? "exp" : null;
 
   const currentEvent = isEventPage && !isStandalonePage && eventSlug ? getEventBySlug(eventSlug, events) : null;
   const seoMeta = routeSeo(effectivePath, currentEvent);
@@ -316,15 +326,16 @@ function App() {
   // Theme the document for kargo-redesign pages (scopes src/styles/kargo.css).
   useEffect(() => {
     const body = document.body;
-    if (isKargoHome) {
+    const KARGO_PAGES = ["home", "exp"];
+    if (kargoPage) {
       body.classList.add("kargo");
-      body.dataset.page = "home";
+      body.dataset.page = kargoPage;
     } else {
       body.classList.remove("kargo");
-      if (body.dataset.page === "home") delete body.dataset.page;
+      if (KARGO_PAGES.includes(body.dataset.page)) delete body.dataset.page;
     }
     return () => { body.classList.remove("kargo"); };
-  }, [isKargoHome]);
+  }, [kargoPage]);
 
   return (
     <CookieConsentProvider>
@@ -361,8 +372,8 @@ function App() {
           path="/halloween/2027"
         />
       )}
-      {!isKargoHome && <div className="grain-overlay" />}
-      {!isStandalonePage && !isKargoHome && <Navigation currentPath={effectivePath} />}
+      {!isKargo && <div className="grain-overlay" />}
+      {!isStandalonePage && !isKargo && <Navigation currentPath={effectivePath} />}
       <main>
         {isLinksRoute ? (
           <LinksPage />
@@ -398,6 +409,8 @@ function App() {
           <LiveShowExperiencePage />
         ) : effectivePath === "/experiences/casita" ? (
           <CasitaExperiencePage />
+        ) : effectivePath === "/experiences" ? (
+          <ExperiencesPage />
         ) : isKingsdayPage ? (
           <KingsdayWeekenderPage />
         ) : isPadelPage ? (
@@ -412,7 +425,7 @@ function App() {
           <HomePage events={events} />
         )}
       </main>
-      {!isStandalonePage && !isKargoHome && (
+      {!isStandalonePage && !isKargo && (
         <FloatingCTA
           ticketUrl={halloweenSignupCta ? "/halloween/2027" : floatingCtaEvent?.ticket_url}
           eventName={halloweenSignupCta ? "Halloween 2027 signup" : floatingCtaEvent?.title}
