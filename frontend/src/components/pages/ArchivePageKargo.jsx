@@ -191,7 +191,7 @@ export const ArchivePageKargo = ({ events = [] }) => {
     const info = (ctaLabel) => (
       <div className="info">
         <span className="date">{a.date}</span>
-        <h2 className="ttl">{a.pre}<i>{a.em}</i></h2>
+        <p className="ttl">{a.pre}<i>{a.em}</i></p>
         <span className="venue">{a.venue}</span>
         <span className="cta">{ctaLabel}<i /></span>
       </div>
@@ -225,6 +225,14 @@ export const ArchivePageKargo = ({ events = [] }) => {
 
   return (
     <div ref={rootRef}>
+      {/* Crawler / screen-reader page heading. The archive is a draggable 3D
+          rail with no room for a printed H1, so the real heading lives here
+          for search engines and assistive tech. */}
+      <header className="sr-only">
+        <h1>Archive — Baila Dembow photos and aftermovies</h1>
+        <p>Photo albums and aftermovies from past Baila Dembow Latin nights across the Netherlands, from club takeovers to our XL editions and the Amsterdam Latin Halloween Festival.</p>
+      </header>
+
       <KargoTickets events={events} />
 
       {/* mid-height nav (Archive active) */}

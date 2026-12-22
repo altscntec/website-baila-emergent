@@ -8,7 +8,7 @@ import { CookieConsentProvider } from "./context/CookieConsentContext";
 
 // Utils & Constants
 import { EVENTS, HALLOWEEN_FAQS, DEFAULT_OG_IMAGE } from "./utils/constants";
-import { getEventBySlug } from "./utils/helpers";
+import { getEventBySlug, eventSeriesSchema } from "./utils/helpers";
 import { trackPageView, trackViewContent } from "./utils/tracking";
 
 // Common Components
@@ -114,6 +114,11 @@ const HALLOWEEN_JSON_LD = [
 // baked into the prerendered HTML at build time, so once a flagship event is
 // past it falls back by itself on the next deploy — it can't strand last
 // season's poster as the site-wide share image again.
+// EventSeries structured data for the homepage and /events, generated from the
+// live agenda so all upcoming nights are always listed (the old hand-written
+// block in public/index.html fell behind and only covered two events).
+const EVENT_SERIES_LD = eventSeriesSchema(EVENTS);
+
 const OG_CARD_SIZE = { imageWidth: 1200, imageHeight: 630 };
 const sharedCard = () => {
   const today = new Date().toISOString().slice(0, 10);
@@ -130,16 +135,18 @@ const halloweenCard = () => ({
 const routeSeo = (path, event) => {
   const seo = {
     "/": {
-      title: "Latin Event | Reggaeton & Dembow",
+      title: "Latin Event in Amsterdam | Reggaeton & Dembow Party Netherlands – Baila Dembow",
       description:
         "Baila Dembow is one of the leading Latin events in Amsterdam and the Netherlands. Reggaeton, dembow, salsa and bachata parties — see upcoming dates and get tickets.",
       ...sharedCard(),
+      jsonLd: EVENT_SERIES_LD,
     },
     "/events": {
       title: "Upcoming Latin Events & Parties | Baila Dembow",
       description:
         "All upcoming Baila Dembow events in the Netherlands: reggaeton and dembow nights in Amsterdam, Groningen and beyond. Dates, venues and tickets.",
       ...sharedCard(),
+      jsonLd: EVENT_SERIES_LD,
     },
     "/archive": {
       title: "Archive — Photos & Aftermovies | Baila Dembow",

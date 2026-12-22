@@ -45,6 +45,41 @@
       "source": "/events/summer-of-love-29-august-2026",
       "destination": "/events",
       "permanent": true
+    },
+    {
+      "source": "/events/leiden-23-october-2026",
+      "destination": "/events",
+      "permanent": true
+    },
+    {
+      "source": "/events/halloween-31-october-2026",
+      "destination": "/halloween",
+      "permanent": true
+    },
+    {
+      "source": "/events/dia-de-los-muertos-rotterdam-7-november-2026",
+      "destination": "/latin-event-rotterdam",
+      "permanent": true
+    },
+    {
+      "source": "/events/den-haag-21-november-2026",
+      "destination": "/events",
+      "permanent": true
+    },
+    {
+      "source": "/events/amsterdam-supperclub-28-november-2026",
+      "destination": "/latin-event-amsterdam",
+      "permanent": true
+    },
+    {
+      "source": "/events/rotterdam-face-2-face-5-december-2026",
+      "destination": "/latin-event-rotterdam",
+      "permanent": true
+    },
+    {
+      "source": "/events/groningen-12-december-2026",
+      "destination": "/events",
+      "permanent": true
     }
   ],
   "headers": [

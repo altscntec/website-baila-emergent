@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { KargoTickets } from "./KargoTickets";
 import { trackFormSubmission } from "../../utils/tracking";
+import { faqPageSchema } from "../../utils/helpers";
 import "../../styles/kargo.css";
 
 // Contact + FAQ (Kargo v2). Scrolling sub-page: intro copy, the contact form
@@ -38,6 +39,20 @@ export const ContactPageKargo = ({ events = [] }) => {
     tick();
     const id = setInterval(tick, 15000);
     return () => clearInterval(id);
+  }, []);
+
+  // ----- FAQPage structured data, built from the FAQ actually rendered below
+  // (the redesign moved the FAQ here from the homepage). Every question/answer
+  // in the schema matches the page word for word; kept in a #id block so the
+  // sitewide SEO manager leaves it alone. -----
+  useEffect(() => {
+    document.querySelector("#contact-faq-jsonld")?.remove();
+    const s = document.createElement("script");
+    s.id = "contact-faq-jsonld";
+    s.type = "application/ld+json";
+    s.textContent = JSON.stringify(faqPageSchema(FAQ));
+    document.head.appendChild(s);
+    return () => { document.querySelector("#contact-faq-jsonld")?.remove(); };
   }, []);
 
   // ----- hide the mid-height nav while reading (body.scrolled on scroll) -----
@@ -109,6 +124,8 @@ export const ContactPageKargo = ({ events = [] }) => {
 
       <main className="page scroll">
         <div className="tex"><img src="/kargo/tex-club.webp" alt="" /></div>
+
+        <h1 className="pttl">Contact &amp; FAQ</h1>
 
         <section className="copy">
           <b>About us</b>

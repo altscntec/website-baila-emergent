@@ -106,7 +106,7 @@ export const ALL_EVENTS = [
     description: "¡AMSTERDAM, VAMOS A DESPEDIR EL AÑO A LO GRANDE! On December 31st, Baila Dembow takes over IJland in Amsterdam Noord for Indoor Fest NYE, the most glamorous night we’ve ever put together. Three areas, live acts and dancers on stage, and a countdown you’ll still be talking about in February. When the clock hits midnight, the perreo goes to another level, with Bad Bunny, Karol G, El Alfa and Rauw Alejandro carrying us straight into 2027. Dress like you mean it, because tonight there’s no such thing as too much shine. The first 100 people through the door get a welcome glass of champagne on us, so arriving early pays off twice. Early bird tickets are the cheapest you’ll ever see for this night, and every release after that goes up. NYE in Amsterdam sells out fast, so lock yours in while the price is still friendly. 📍 Location: IJland, TT Vasumweg 171, Amsterdam Noord · 🗓️ Date: Thursday, December 31, 2026 · ⏰ Time: 23:00 – 05:00 · 🔞 18+ event, ID required.",
     ticket_url: "https://weeztix.shop/v9f38e5c",
     status: "upcoming",
-    price_from: "",
+    price_from: "€30",
     price_door: "",
     image_url: "/images/events/ijland-nye-dec31-2026.png"
   },
@@ -118,13 +118,19 @@ export const ALL_EVENTS = [
     venue: "Club Reverse, Rotterdam",
     date: "2026-12-31",
     time: "01:00 – 05:00",
+    // Doors are 01:00 AFTER the NYE countdown, i.e. the early hours of Fri 1 Jan 2027
+    // (Weeztix booking date). The visible "Thursday, December 31" line is left as-is;
+    // only the structured-data start/end are pinned here so Google/AI don't read the
+    // night as 31 Dec 01:00 (a full day early). See helpers.eventPeriod.
+    startDateTime: "2027-01-01T01:00:00+01:00",
+    endDateTime: "2027-01-01T05:00:00+01:00",
     title: "NYE 2027 // ROTTERDAM",
     tagline: "Feliz año nuevo, Rotterdam.",
     og_image: "/images/og/og-nye-rotterdam.jpg",
     description: "¡ROTTERDAM, FELIZ AÑO NUEVO! We’re closing 2026 and opening 2027 the only way we know how, on the dancefloor at Club Reverse. On the night of Thursday, December 31st the doors open at 01:00, after the countdown, so the first night of your new year belongs to reggaeton, dembow and proper perreo. The playlist is the one you already know by heart: Bad Bunny, Karol G, El Alfa, Rauw Alejandro, Daddy Yankee and plenty more, with no breaks until 05:00. 🎶 Nonstop Latin and Caribbean hits 🪩 Full takeover of Reverse. New Year’s Eve tickets move faster than any other night of the year, and the price goes up with every tier. Get yours early, sort out your crew now and skip the stress of hunting for a last-minute ticket on the 31st. Come correct, bring your people and leave 2026 behind you. 📍 Location: Club Reverse, Rotterdam · 🗓️ Date: Thursday, December 31, 2026 · ⏰ Time: 01:00 till 05:00 · 🔞 18+ event, ID required.",
     ticket_url: "https://weeztix.shop/n83feb3t",
     status: "upcoming",
-    price_from: "",
+    price_from: "€30",
     price_door: "",
     image_url: "/images/events/rotterdam-reverse-nye-dec31-2026.png"
   },
@@ -142,7 +148,7 @@ export const ALL_EVENTS = [
     description: "¡DEN HAAG, PREPÁRATE PA'L PERREO! Baila Dembow is back at Westwood on Saturday, January 16th. We’re playing reggaeton, dembow and Latin hits until 04:30, with Bad Bunny, Karol G, El Alfa and all the songs you scream with your friends. Early bird is the cheapest ticket, and the price goes up every time a round sells out, so get yours today. 📍 Location: Westwood, Laan van Poot 7, Den Haag · 🗓️ Date: Saturday, January 16, 2027 · ⏰ Time: 23:30 till 04:30 · 🔞 18+ event, ID required.",
     ticket_url: "https://weeztix.shop/z9xgcjv6",
     status: "upcoming",
-    price_from: "",
+    price_from: "€7.50",
     price_door: "",
     image_url: "/images/events/denhaag-westwood-jan16-2027.png"
   },
@@ -160,7 +166,7 @@ export const ALL_EVENTS = [
     description: "¡AMSTERDAM, ESTA NOCHE ES PA' PERREAR! Baila Dembow returns to Supperclub on Saturday, January 30th, with reggaeton, dembow and Latin hits until 05:00. Expect Daddy Yankee, Rauw Alejandro, Karol G, El Alfa and a dance floor full of people who know every word. It’s the last Saturday of January, so get your friends together and make it a big one. Early bird is the cheapest ticket, and you’ll pay more if you wait. 📍 Location: Supperclub, Singel 460, Amsterdam · 🗓️ Date: Saturday, January 30, 2027 · ⏰ Time: 23:30 till 05:00 · 🔞 18+ event, ID required.",
     ticket_url: "https://weeztix.shop/rw9qseqg",
     status: "upcoming",
-    price_from: "",
+    price_from: "€7.50",
     price_door: "",
     image_url: "/images/events/amsterdam-supperclub-jan30-2027.png"
   },
@@ -178,7 +184,7 @@ export const ALL_EVENTS = [
     description: "¡ROTTERDAM, AÑO NUEVO, CASA NUEVA! We’re opening 2027 with the biggest move Baila Dembow has made in Rotterdam. On Saturday, February 6th, we bring the party to Maassilo for the very first time and Platform 3 becomes our new home in the city. You filled every room we gave you, so this time we went bigger, with more space on the floor and more room for your whole crew. You know how the night goes. Reggaeton, dembow and the Latin hits you sing word for word, from Bad Bunny, Karol G and El Alfa to Rauw Alejandro and Daddy Yankee, with nonstop perreo from 23:00 until the lights come on. 🎶 Nonstop reggaeton, dembow and Latin Caribbean hits 🪩 First Baila Dembow night at Maassilo. There’s only one first night in a new house, and nobody wants to hear about it the day after. Ticket prices go up in phases, so the earlier you get yours, the less you pay. Grab them now while the cheapest tickets are still there. 📍 Location: Maassilo, Maashaven Zuidzijde 1-2, Rotterdam · 🗓️ Date: Saturday, February 6, 2027 · ⏰ Time: 23:00 till 05:00 · 🔞 18+ event, ID required · 🔐 Lockers available for €10.",
     ticket_url: "https://weeztix.shop/4s84rxxa",
     status: "upcoming",
-    price_from: "",
+    price_from: "€8.50",
     price_door: "",
     image_url: "/images/events/rotterdam-maassilo-feb6-2027.png"
   }

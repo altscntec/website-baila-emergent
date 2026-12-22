@@ -34,10 +34,13 @@ const ldData = (el) => {
 const keepSitewide = (data, path) => {
   const type = data['@type'];
   if (type === 'Organization' || type === 'WebSite') return true;
+  // The visible FAQ lives on /contact (built there from its own data); a page
+  // component injects that FAQPage itself, so no sitewide FAQPage belongs on any
+  // route — not even the homepage.
+  if (type === 'FAQPage') return false;
   if (path === '/') return true;
   if (type === 'EventSeries') return path === '/events';
   if (type === 'MusicEvent') return path === '/events' || data.url === ORIGIN + path;
-  if (type === 'FAQPage') return false;
   return true;
 };
 
@@ -47,8 +50,10 @@ const CRUMB_NAMES = {
   '/about': 'About',
   '/press': 'Press',
   '/terms': 'Terms & Conditions',
+  '/privacy': 'Privacy Notice',
   '/latin-event-amsterdam': 'Latin Event Amsterdam',
   '/latin-event-rotterdam': 'Latin Event Rotterdam',
+  '/experiences': 'Experiences',
   '/experiences/live-tribute': 'Live Tribute Shows',
   '/experiences/casita': 'La Casita',
 };

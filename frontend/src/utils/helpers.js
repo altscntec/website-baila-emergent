@@ -24,6 +24,13 @@ const amsOffset = (date) => {
 // Start and end of an event as ISO strings in Amsterdam time ("2026-12-31T23:00:00+01:00"), for the
 // structured data. `time` looks like "23:00 – 05:00"; an end earlier than the start is the next day.
 export const eventPeriod = (event) => {
+  // An event may pin its schema start/end explicitly (e.g. a New Year's night
+  // whose "01:00" doors fall on the next calendar day). Those win over the
+  // value derived from `date` + `time`, so the structured data can differ from
+  // the human-facing date line without changing it.
+  if (event && event.startDateTime && event.endDateTime) {
+    return { startDate: event.startDateTime, endDate: event.endDateTime };
+  }
   const times = String(event.time || '').match(/\d{1,2}:\d{2}/g) || [];
   const start = times[0] || '23:00';
   const end = times[1] || '05:00';
@@ -49,6 +56,84 @@ export const generateEventSlug = (event) => {
 export const getEventBySlug = (slug, events) => {
   return events.find(event => generateEventSlug(event) === slug);
 };
+
+const SCHEMA_ORIGIN = 'https://bailadembow.com';
+const abs = (u) => (!u ? u : u.startsWith('http') ? u : SCHEMA_ORIGIN + u);
+
+// A single MusicEvent node built straight from an event record, so the event's
+// own page, the homepage and the /events agenda all describe it identically and
+// a new event is covered the moment it is added to EVENTS (no hand-written
+// JSON-LD to forget). Price is emitted only when the record carries one.
+export const musicEventSchema = (event) => {
+  const { startDate, endDate } = eventPeriod(event);
+  const price = String(event.price_from || '').replace(/[^0-9.]/g, '');
+  return {
+    '@type': 'MusicEvent',
+    name: `${event.title} - Latin Event in ${event.city}`,
+    url: `${SCHEMA_ORIGIN}/events/${generateEventSlug(event)}`,
+    description: `${event.tagline || 'Reggaeton, dembow and Latin hits.'} ${event.city} · ${event.venue}. 18+.`,
+    image: [event.image_url, `/images/events/schema/${event.id}-1x1.jpg`, `/images/events/schema/${event.id}-4x3.jpg`, `/images/events/schema/${event.id}-16x9.jpg`]
+      .filter(Boolean)
+      .map(abs),
+    startDate,
+    endDate,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: event.venue,
+      address: { '@type': 'PostalAddress', addressLocality: event.city, addressCountry: 'NL' },
+    },
+    offers: {
+      '@type': 'Offer',
+      url: event.ticket_url,
+      priceCurrency: 'EUR',
+      ...(price ? { price } : {}),
+      availability: event.sold_out ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
+    },
+    performer: { '@type': 'MusicGroup', name: 'Baila Dembow DJs' },
+    organizer: { '@type': 'Organization', name: 'Baila Dembow', url: SCHEMA_ORIGIN },
+  };
+};
+
+// EventSeries wrapping every upcoming event as a subEvent. Rendered on the
+// homepage and /events (see App.js routeSeo). Built from EVENTS, so it stays in
+// step with the agenda instead of the old hand-kept list that fell behind.
+export const eventSeriesSchema = (events) => ({
+  '@context': 'https://schema.org',
+  '@type': 'EventSeries',
+  name: 'Baila Dembow',
+  description:
+    'Baila Dembow is one of the leading Latin Event series in the Netherlands, hosting regular Reggaeton and Dembow parties across Amsterdam, Rotterdam, Leiden and beyond since 2018. Known for the iconic La Casita stage setup, the annual Amsterdam Latin Halloween Festival and Live Tribute Shows. Over 25,000 fans and growing, with sold-out events across the Netherlands.',
+  url: SCHEMA_ORIGIN,
+  organizer: {
+    '@type': 'Organization',
+    name: 'Baila Dembow',
+    url: SCHEMA_ORIGIN,
+    sameAs: [
+      'https://www.instagram.com/baila.dembow/',
+      'https://www.facebook.com/baila.dembow',
+      'https://www.tiktok.com/@baila.dembow',
+    ],
+  },
+  location: { '@type': 'Country', name: 'Netherlands' },
+  genre: ['Reggaeton', 'Dembow', 'Latin Music', 'Latin Urban'],
+  typicalAgeRange: '18-',
+  isAccessibleForFree: false,
+  subEvent: (events || []).map(musicEventSchema),
+});
+
+// FAQPage node built from an array of [question, answer] pairs or {q,a} objects,
+// so the structured data always mirrors the FAQ a page actually renders.
+export const faqPageSchema = (faqs) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: (faqs || []).map((f) => {
+    const q = Array.isArray(f) ? f[0] : f.q;
+    const a = Array.isArray(f) ? f[1] : f.a;
+    return { '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } };
+  }),
+});
 
 // Whole calendar days from "now" (local) to the event's day. 0 = today, 1 = tomorrow, negative = past.
 // Both sides are pinned to local noon so DST and timezone never shift the day boundary.

@@ -219,7 +219,7 @@ export const EventsPageKargo = ({ events = [] }) => {
         <span className="cat">{CAT_LABEL[cat] || "Club"} · {e.city}</span>
         <div className="info">
           <span className="date">{fmtDate.format(new Date(e.date + "T12:00:00"))}</span>
-          <h2 className="ttl">{nm.pre}{nm.em && <i>{nm.em}</i>}</h2>
+          <p className="ttl">{nm.pre}{nm.em && <i>{nm.em}</i>}</p>
           <span className="venue">{shortVenue(e.venue)} · {e.time}</span>
           {soldOut ? (
             <span className="cta off">Sold out<i /></span>
@@ -235,6 +235,29 @@ export const EventsPageKargo = ({ events = [] }) => {
 
   return (
     <div ref={rootRef}>
+      {/* Crawler / screen-reader page heading + intro. The agenda itself is a
+          draggable 3D rail with no room for a printed H1, so the real heading
+          and the upcoming-nights list live here for search engines and
+          assistive tech. */}
+      <header className="sr-only">
+        <h1>Upcoming Baila Dembow events — Latin parties across the Netherlands</h1>
+        <p>
+          Baila Dembow runs reggaeton, dembow, salsa and bachata nights across the Netherlands. Tickets are sold in rounds,
+          so the earliest tickets are the cheapest and the price climbs as each night gets closer — our recent editions sold
+          out before the door. Upcoming nights:
+        </p>
+        <ul>
+          {list.map((e) => (
+            <li key={e.id}>
+              <a href={`/events/${slugOf(e)}`}>
+                {(e.title || "").split("//")[0].trim()} — {e.city}, {shortVenue(e.venue)}, {fmtDate.format(new Date(e.date + "T12:00:00"))}, {e.time}
+              </a>
+              {e.ticket_url && <> · <a href={e.ticket_url}>tickets</a></>}
+            </li>
+          ))}
+        </ul>
+      </header>
+
       {/* tickets pill + liquid-glass overlay (shared) */}
       <KargoTickets events={events} />
 

@@ -5,7 +5,7 @@
   <!-- Homepage - Latin Event in Amsterdam & Netherlands -->
   <url>
     <loc>https://bailadembow.com/</loc>
-    <lastmod>2026-10-13</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -41,7 +41,7 @@
   <!-- Events Page - All Latin Events in Netherlands -->
   <url>
     <loc>https://bailadembow.com/events</loc>
-    <lastmod>2026-10-13</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -148,6 +148,14 @@
     <lastmod>2026-10-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+
+  <!-- Experiences overview -->
+  <url>
+    <loc>https://bailadembow.com/experiences</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 
   <!-- Experience: Live Tribute Shows -->
