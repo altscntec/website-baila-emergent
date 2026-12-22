@@ -147,7 +147,14 @@ body.kargo[data-page="home"] .home{position:relative;height:100vh;height:100svh}
    full-height nav to clear out of the way of the content it would otherwise
    overlap (the section carries its own links), so override it here. */
 body.kargo[data-page="home"].scrolled .nav{opacity:0;pointer-events:none;transition:opacity .4s}
-body.kargo[data-page="home"].scrolled .corner,body.kargo[data-page="home"].scrolled .legal{opacity:0;pointer-events:none;transition:opacity .4s}
+body.kargo[data-page="home"].scrolled .corner,body.kargo[data-page="home"].scrolled .legal,body.kargo[data-page="home"].scrolled .tix{opacity:0;pointer-events:none;transition:opacity .4s}
+
+/* Tickets pill on the home splash: float it centred, just above the Baila
+   Dembow logo, instead of tucked in a bottom corner (easy to miss / overlaps
+   the content below). Hidden once the reader scrolls into the agenda, which
+   carries its own per-event ticket buttons. */
+body.kargo[data-page="home"] .tix{top:auto;bottom:calc(50% + 58px);left:50%;right:auto;transform:translateX(-50%)}
+body.kargo[data-page="home"] .tix:hover{transform:translateX(-50%) translateY(-1px)}
 
 body.kargo[data-page="home"] .home-seo{position:relative;z-index:40;background:var(--bg);border-top:1px solid rgba(255,255,255,.08);padding:14vh 6vw 16vh;text-transform:none;letter-spacing:.01em}
 body.kargo .home-seo .hs-in{max-width:760px;margin:0 auto}
