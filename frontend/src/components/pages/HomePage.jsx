@@ -29,13 +29,13 @@ const EXPERIENCES = [
   { href: "/experiences/live-tribute", img: "/images/liveshow/liveshow-1.jpg", k: "Live Tribute Shows", d: "A live band honours the legends of Latin music before the resident DJs take over until sunrise." },
 ];
 
-// Real crowd photos for the archive marquee.
+// Real crowd photos for the archive marquee (all verified to exist on disk).
 const ARCHIVE_PHOTOS = [
-  "/images/halloween/halloween-2.jpg", "/images/casita/casita-confetti.jpg", "/images/halloween/halloween-7.jpg",
+  "/images/halloween/hw-crowd-hero.jpg", "/images/casita/casita-confetti.jpg", "/images/halloween/hw-dance-3.jpg",
   "/images/liveshow/liveshow-2.jpg", "/images/halloween/halloween-12.jpg", "/images/casita/casita-girls.jpg",
-  "/images/halloween/halloween-18.jpg", "/images/liveshow/liveshow-4.jpg", "/images/halloween/halloween-24.jpg",
-  "/images/casita/casita-crowd.jpg", "/images/halloween/halloween-31.jpg", "/images/liveshow/liveshow-6.jpg",
-  "/images/halloween/halloween-9.jpg", "/images/halloween/halloween-37.jpg",
+  "/images/halloween/hw-dance-7.jpg", "/images/liveshow/liveshow-4.jpg", "/images/halloween/hw-crowd-1.jpg",
+  "/images/casita/casita-crowd.jpg", "/images/halloween/hw-dance-10.jpg", "/images/liveshow/liveshow-6.jpg",
+  "/images/halloween/halloween-9.jpg", "/images/halloween/hw-crowd-2.jpg",
 ];
 
 // Aftermovies / live sets — real Baila Dembow YouTube uploads (same clips the
@@ -476,7 +476,7 @@ export const HomePage = ({ events = [] }) => {
           <div className="arc-marquee" aria-hidden="true">
             <div className="arc-track">
               {[...ARCHIVE_PHOTOS, ...ARCHIVE_PHOTOS].map((src, i) => (
-                <div className="arc-ph" key={i}><img src={src} alt="" loading="lazy" /></div>
+                <div className="arc-ph" key={i}><img src={src} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} /></div>
               ))}
             </div>
           </div>
